@@ -1,0 +1,5 @@
+period,Arrest,Citation,Warning,No action / other
+Weekday daytime,0.9,63.6,33.3,2.2
+Weekday late night,2.2,21.3,70.8,5.7
+Weekend daytime,1.6,35.4,60.2,2.8
+Weekend late night,4.4,22.1,68.9,4.6
