@@ -5,7 +5,7 @@ format: html
 
 # Loading the Datasets
 
-We load the three datasets that will be used in this part of the project:
+We load the two datasets that will be used in this part of the project:
 
 ```{r}
 stopData2020Raw<-read.csv("data\\stopData2020.csv")
