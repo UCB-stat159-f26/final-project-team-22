@@ -1,3 +1,5 @@
+"""Unit tests for src/traffic_stops.py (Question 05)."""
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -12,6 +14,7 @@ from src.traffic_stops import (
 
 
 def test_add_stop_datetime_parses_and_drops_bad_rows():
+    """Check that valid dates get the right hour and weekday and unparseable rows are dropped."""
     df = pd.DataFrame(
         {"StopDate": ["09/21/2024", "09/23/2024", "bad"],
          "StopTime": ["23:15", "08:00", "10:00"]}
@@ -24,6 +27,7 @@ def test_add_stop_datetime_parses_and_drops_bad_rows():
 
 
 def test_assign_time_period_labels():
+    """Check the four period labels with the default 22:00-06:00 window, including the 22:00 and 06:00 boundaries."""
     hours = [23, 3, 12, 22, 5, 6]
     weekdays = [0, 6, 6, 5, 2, 2]
     labels = assign_time_period(hours, weekdays).tolist()
@@ -38,6 +42,7 @@ def test_assign_time_period_labels():
 
 
 def test_assign_time_period_window_not_wrapping_midnight():
+    """Check a late-night window that does not cross midnight (00:00-05:00)."""
     labels = assign_time_period([0, 4, 5, 23], [1, 1, 1, 1], night_start=0, night_end=5).tolist()
     assert labels == [
         "Weekday late night",
@@ -48,6 +53,7 @@ def test_assign_time_period_window_not_wrapping_midnight():
 
 
 def test_assign_time_period_rejects_bad_hours():
+    """Check that out-of-range hours or weekdays raise ValueError."""
     with pytest.raises(ValueError):
         assign_time_period([25], [0])
     with pytest.raises(ValueError):
@@ -70,10 +76,12 @@ def test_assign_time_period_rejects_bad_hours():
     ],
 )
 def test_classify_outcome(raw, expected):
+    """Check outcome mapping, the Arrest > Citation > Warning priority for multiple results, and missing values."""
     assert classify_outcome(raw) == expected
 
 
 def test_filter_traffic_stops():
+    """Check that only rows with a traffic violation reason are kept."""
     df = pd.DataFrame({"TrafficViolationType": ["Moving violation", None, "Equipment violation"]})
     out = filter_traffic_stops(df)
     assert len(out) == 2
@@ -81,6 +89,7 @@ def test_filter_traffic_stops():
 
 
 def test_chi_square_summary_independent_and_dependent():
+    """Check chi-square output and Cramer's V for a fully independent and a fully dependent table."""
     independent = [[50, 50], [50, 50]]
     res = chi_square_summary(independent)
     assert res["n"] == 200
@@ -94,5 +103,6 @@ def test_chi_square_summary_independent_and_dependent():
 
 
 def test_chi_square_summary_rejects_1d():
+    """Check that a 1-D input raises ValueError."""
     with pytest.raises(ValueError):
         chi_square_summary([1, 2, 3])
