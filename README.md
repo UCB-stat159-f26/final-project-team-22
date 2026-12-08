@@ -58,3 +58,16 @@ Batch execution uses a temporary directory for the executed notebook copies.
 For questions 01 and 02, add `01_<topic>.ipynb` or `02_<topic>.ipynb` in
 `notebooks/`. Use the matching question folder for any generated figures and
 tables, and add links to the applicable output in the results index.
+
+## License
+
+The project contributors' original analysis code, including notebook code,
+is available under the [MIT License](LICENSE). Original report text and
+figures are available under [Creative Commons Attribution 4.0 International
+(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Credit
+STAT 159 Team 22 when reusing the report or figures.
+
+The raw CSV exports come from the Berkeley Police Transparency Hub. They and
+other third-party materials are outside the scope of the project licenses.
+See the [data inventory](data/README.md) for source information and consult
+the original publisher for applicable terms.
