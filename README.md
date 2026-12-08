@@ -28,21 +28,21 @@ questions.
 
 ## Run the current analyses
 
-From the repository root, create and activate a Python environment. The example
-keeps the environment alongside the repository.
+With Conda installed, run these commands from the repository root:
 
 ```bash
-python3 -m venv ../team22-env
-source ../team22-env/bin/activate
-python -m pip install jupyterlab pandas numpy matplotlib scipy statsmodels pytest
-python -m pytest
-jupyter lab
+make env
+make all
 ```
 
-Open a notebook in `notebooks/` and select **Run All Cells**. Each notebook
-reads the shared CSVs in `data/` and saves its outputs in its numbered folder
-under `figures/` and `results/`. The repository includes the current CSVs, so
-the notebooks can use the same snapshots as their teammates.
+`make env` creates or updates the `team22-berkeley` environment.
+`make all` runs the tests and executes the notebooks in filename order.
+Use `make test` or `make notebooks` to run either step separately.
+
+For interactive use, launch `conda run -n team22-berkeley jupyter lab` and select
+**Run All Cells** in the notebook you want to run. Each notebook reads the
+shared CSVs in `data/` and saves outputs under `figures/` and `results/`.
+Batch execution uses a temporary directory for the executed notebook copies.
 
 ## Repository layout
 
