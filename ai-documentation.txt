@@ -1,0 +1,10 @@
+Jingyi — ChatGPT
+
+Example prompt (paraphrased)
+How do I publish the Quarto report to GitHub Pages and verify that the
+notebooks run on Binder?
+
+Outcome
+I asked ChatGPT how to set up the website and verify that the notebooks
+run on Binder. I also asked for help with Python analysis, tests, and
+project documentation.
