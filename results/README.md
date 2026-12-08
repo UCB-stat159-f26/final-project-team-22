@@ -31,3 +31,10 @@ Every file here is created by a notebook in `notebooks/`. Do not edit them by ha
 | `../figures/q2_streets_scatter.png` | Scatter plots: stops vs collisions and stops vs calls |
 | `../figures/q2_stops_per_collision.png` | Bar chart: stops per collision by street |
 | `../figures/q2_grid_maps_2024_2026.png` | Grid maps of collisions and traffic stops |
+
+## Questions 03 and 04: Berkeley traffic timing
+
+| Analysis | Figure | Tables |
+|---|---|---|
+| [03 · Collisions and traffic stops](../notebooks/03_collisions_and_traffic_stops.ipynb) | [Weekday and weekend profiles](../figures/traffic_timing/q03_collisions_and_stops.png) | [Data check](traffic_timing/q03_data_check.csv), [hourly shares](traffic_timing/q03_hourly_shares.csv), [peak hours](traffic_timing/q03_peak_hours.csv) |
+| [04 · Traffic calls and collisions](../notebooks/04_traffic_calls_and_collisions.ipynb) | [Hourly profiles](../figures/traffic_timing/q04_collisions_and_calls.png) | [Data check](traffic_timing/q04_data_check.csv), [call category audit](traffic_timing/call_category_audit.csv), [hourly shares](traffic_timing/q04_hourly_shares.csv), [peak hours](traffic_timing/q04_peak_hours.csv) |
