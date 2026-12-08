@@ -1,0 +1,22 @@
+setting,pair,spearman_rho,p_value,n_streets
+"overlap period, streets with 5+ events",collisions vs traffic_calls,0.843,1.0675296453983683e-73,269
+"overlap period, streets with 5+ events",collisions vs traffic_stops,0.653,4.458358035232315e-34,269
+"overlap period, streets with 5+ events",traffic_calls vs traffic_stops,0.664,1.4668568777311527e-35,269
+"overlap period, streets with 10+ events",collisions vs traffic_calls,0.865,1.1296599981988042e-58,192
+"overlap period, streets with 10+ events",collisions vs traffic_stops,0.698,2.115794292945268e-29,192
+"overlap period, streets with 10+ events",traffic_calls vs traffic_stops,0.705,3.6301564140297585e-30,192
+"overlap period, streets with 20+ events",collisions vs traffic_calls,0.894,1.9041004552843177e-48,136
+"overlap period, streets with 20+ events",collisions vs traffic_stops,0.741,5.518344283797211e-25,136
+"overlap period, streets with 20+ events",traffic_calls vs traffic_stops,0.739,9.398006441365738e-25,136
+"overlap period, streets with 40+ events",collisions vs traffic_calls,0.915,3.625409113837259e-41,102
+"overlap period, streets with 40+ events",collisions vs traffic_stops,0.746,2.385439360963773e-19,102
+"overlap period, streets with 40+ events",traffic_calls vs traffic_stops,0.75,1.2191999299045046e-19,102
+"2021 only, streets with 10+ events",collisions vs traffic_calls,0.823,2.9861921205495343e-30,118
+"2021 only, streets with 10+ events",collisions vs traffic_stops,0.572,1.2759808127109751e-11,118
+"2021 only, streets with 10+ events",traffic_calls vs traffic_stops,0.66,4.4115419607184736e-16,118
+"2022 only, streets with 10+ events",collisions vs traffic_calls,0.829,2.968724465720547e-30,115
+"2022 only, streets with 10+ events",collisions vs traffic_stops,0.765,2.550181933217651e-23,115
+"2022 only, streets with 10+ events",traffic_calls vs traffic_stops,0.787,1.995681175595096e-25,115
+"2023 only, streets with 10+ events",collisions vs traffic_calls,0.88,2.447254110958385e-38,115
+"2023 only, streets with 10+ events",collisions vs traffic_stops,0.719,1.345924033493853e-19,115
+"2023 only, streets with 10+ events",traffic_calls vs traffic_stops,0.691,1.3630336187868842e-17,115
