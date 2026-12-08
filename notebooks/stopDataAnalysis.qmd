@@ -8,9 +8,8 @@ format: html
 We load the two datasets that will be used in this part of the project:
 
 ```{r}
-stopData2020Raw<-read.csv("data\\stopData2020.csv")
-stopData2024Raw<-read.csv("data\\stopData2024.csv")
-#useOfForceRaw<-read.csv("data\\useOfForce.csv",na.strings=c("",NA))
+stopData2020Raw<-read.csv("data/stopData2020.csv")
+stopData2024Raw<-read.csv("data/stopData2024.csv")
 ```
 
 # Loading the Functions
@@ -18,7 +17,7 @@ stopData2024Raw<-read.csv("data\\stopData2024.csv")
 We also load the functions that will be used in the project:
 
 ```{r}
-source("scripts\\myFunctions.R")
+source("src/myFunctions.R")
 ```
 
 # Cleaning and Merging the Datasets
