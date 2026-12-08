@@ -19,3 +19,13 @@ def stop_time(dates: pd.Series, times: pd.Series) -> pd.Series:
     Return a Berkeley wall-clock datetime Series. Invalid entries become NaT.
     """
     return pd.to_datetime(dates + " " + times, format="%m/%d/%Y %H:%M", errors="coerce")
+
+
+def call_time(timestamps: pd.Series) -> pd.Series:
+    """Convert an offset-bearing CreateDatetime string Series to Berkeley time.
+
+    Return a wall-clock datetime Series. Missing offsets or invalid values become NaT.
+    """
+    offset_rows = timestamps.str.contains(r"(?:Z|[+-]\d{2}:?\d{2})$", na=False)
+    parsed = pd.to_datetime(timestamps.where(offset_rows), format="ISO8601", utc=True, errors="coerce")
+    return parsed.dt.tz_convert(LOCAL_ZONE).dt.tz_localize(None)
