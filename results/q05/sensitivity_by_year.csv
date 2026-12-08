@@ -1,0 +1,4 @@
+year,n,cramers_v,p_value,cited/arrested % Weekday daytime,cited/arrested % Weekday late night,cited/arrested % Weekend daytime,cited/arrested % Weekend late night
+2024,3183,0.232,2.2819142330753198e-105,64.8,20.4,36.6,20.9
+2025,3085,0.2,1.3765438126569103e-74,61.6,24.2,35.7,26.6
+2026,1126,0.221,8.277890551250789e-31,71.1,32.8,41.1,38.4

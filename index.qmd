@@ -1,0 +1,98 @@
+---
+title: "Traffic patterns and police stops in Berkeley"
+subtitle: "An analysis of Berkeley Police Department public records"
+---
+
+## Overview
+
+Berkeley's collision, traffic stop, and calls-for-service records capture
+different aspects of what happens on city streets. We compare when those
+records peak, how stop reasons and outcomes vary across the week, and which
+streets have higher counts across the three datasets.
+
+The [data inventory](data/README.md) describes the shared exports and their
+columns. Each analysis defines its own date window, filters, and unit of
+observation. The [results index](results/README.md) links to the figures and
+tables behind the findings below.
+
+## 03. Collisions and traffic stops peak at different hours
+
+On weekdays, recorded traffic stops peak at **13:00**, four hours before
+collisions peak at **17:00**. On weekends, stops peak at **22:00**, six hours
+after collisions peak at **16:00**.
+
+![Hourly shares of collisions and traffic stops on weekdays and weekends. Each curve is normalized within its own event type and day group.](figures/q03/collisions_and_stops.png)
+
+The shared window is January 1, 2024 through May 26, 2026. It includes 1,962
+collisions and 6,897 Berkeley vehicle or bicycle stops with a recorded traffic
+violation, counted once per stop ID. The profiles describe the timing of
+recorded events. Traffic volume and enforcement activity can both affect their
+shape.
+
+[Question 03 notebook](notebooks/03_collisions_and_traffic_stops.ipynb) ·
+[Peak hours and sample sizes](results/q03/peak_hours.csv)
+
+## 04. Traffic phone calls and collisions share a late-afternoon peak
+
+Both collisions and selected traffic phone calls peak during the **17:00**
+hour. That hour accounts for **8.5%** of collisions and **8.7%** of calls. At
+18:00, calls still account for 8.2% of their daily profile, compared with 6.5%
+for collisions.
+
+![Hourly shares of recorded collisions and selected traffic phone calls in Berkeley.](figures/q04/collisions_and_calls.png)
+
+The shared window is January 1, 2021 through September 25, 2026. It includes
+4,758 collisions and 5,772 traffic hazard or reckless vehicle reports from
+the `911 Call` and `Telephone` sources. Call creation time may differ from
+when the reported issue began. Both hourly analyses use Berkeley local time.
+The collision export has no valid records in the midnight hour, so its zero
+at 00:00 should be interpreted cautiously.
+
+[Question 04 notebook](notebooks/04_traffic_calls_and_collisions.ipynb) ·
+[Peak hours and sample sizes](results/q04/peak_hours.csv)
+
+## 05. Citations are more common during weekday daytime stops
+
+Citations account for **63.6%** of weekday daytime records and **21.3%** of
+weekday late-night records. Warnings account for **33.3%** and **70.8%**,
+respectively. Equipment violations make up a larger share of late-night
+records, which the detailed notebook examines alongside differences in
+outcomes.
+
+![Recorded outcome shares across weekday and weekend daytime and late-night groups.](figures/q05/outcomes_by_period.png)
+
+This analysis uses 7,394 person-level traffic violation records from the
+January 2024 to May 2026 stop export. One stop may contribute multiple people,
+so these totals use a different unit from Question 03. The comparisons
+describe associations between time period and outcomes in the stop records.
+
+[Question 05 notebook](notebooks/05_late_night_weekend_stops.ipynb) ·
+[Outcome percentages by period](results/q05/outcome_percent.csv)
+
+## 06. Streets with more traffic incidents also tend to have more stops
+
+Across 192 Berkeley streets in the 2021–2023 street-level analysis, streets
+with higher collision counts also tend to have higher stop counts
+(**Spearman rho = 0.698**). Streets with higher traffic call counts show a
+similar association with stop counts (**rho = 0.705**).
+
+![Traffic stops plotted against collisions and traffic calls across Berkeley streets.](figures/q06/streets_scatter.png)
+
+The street analysis keeps streets with at least 10 recorded events across
+the three sources. These are correlations between street-level counts.
+Traffic volume, street length, and reporting practices can all influence
+those counts. The detailed notebook also compares collisions and stops using
+a geographic grid for 2024–2026.
+
+[Question 06 notebook](notebooks/06_where_collisions_calls_stops.ipynb) ·
+[Street-level correlations](results/q06/spearman_streets.csv)
+
+## Conclusion
+
+Reported collisions and selected traffic calls share a late-afternoon peak,
+while traffic stop peaks differ between weekdays and weekends. Stop outcomes
+also vary by time period, and streets with more recorded traffic incidents
+tend to have more stops. Together, these patterns describe where and when
+events appear in Berkeley's records. Interpreting them as rates or causal
+effects would require additional information about traffic exposure,
+reporting, and enforcement decisions.

@@ -1,0 +1,5 @@
+question,panel,series,start_date,end_date,n,peak_hours,peak_share
+Q3,Weekdays,Collisions,2024-01-01,2026-05-26,1540,17:00,0.10649350649350649
+Q3,Weekends,Collisions,2024-01-01,2026-05-26,422,16:00,0.08056872037914692
+Q3,Weekdays,Traffic stops,2024-01-01,2026-05-26,5326,13:00,0.07209913631242959
+Q3,Weekends,Traffic stops,2024-01-01,2026-05-26,1571,22:00,0.08465945257797582

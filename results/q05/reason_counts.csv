@@ -1,0 +1,5 @@
+period,Moving violation,Equipment violation,Non-moving violation
+Weekday daytime,3889,494,197
+Weekday late night,709,354,71
+Weekend daytime,760,224,81
+Weekend late night,399,174,42
