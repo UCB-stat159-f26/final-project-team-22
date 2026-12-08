@@ -1,6 +1,6 @@
 # Results and figures
 
-Every file here is created by a notebook in `notebooks/`. Do not edit them by hand; re-run the notebook instead. Files starting with `q1_` come from `05_late_night_weekend_stops.ipynb`; files starting with `q2_` come from `06_where_collisions_calls_stops.ipynb`.
+Every file here is created by a notebook in `notebooks/`. Do not edit them by hand; re-run the notebook instead. Result tables use the original `q1_` and `q2_` prefixes. Figures are grouped by project question in `figures/q03/` through `figures/q06/`.
 
 ## Q1: night and weekend traffic stops
 
@@ -13,10 +13,10 @@ Every file here is created by a notebook in `notebooks/`. Do not edit them by ha
 | `q1_outcome_percent_by_hour.csv` | Outcome shares for each hour of the day |
 | `q1_sensitivity_night_window.csv` | Results with different definitions of "late night" |
 | `q1_sensitivity_by_year.csv` | Results for each year separately |
-| `../figures/q1_outcomes_by_period.png` | Stacked bar: outcomes by period |
-| `../figures/q1_reasons_by_period.png` | Stacked bar: stop reasons by period |
-| `../figures/q1_odds_ratios.png` | Adjusted odds ratios with 95% CIs |
-| `../figures/q1_outcome_share_by_hour.png` | Citation vs warning share by hour |
+| `../figures/q05/outcomes_by_period.png` | Stacked bar: outcomes by period |
+| `../figures/q05/reasons_by_period.png` | Stacked bar: stop reasons by period |
+| `../figures/q05/odds_ratios.png` | Adjusted odds ratios with 95% CIs |
+| `../figures/q05/outcome_share_by_hour.png` | Citation vs warning share by hour |
 
 ## Q2: collisions, traffic calls and traffic stops by street
 
@@ -28,13 +28,13 @@ Every file here is created by a notebook in `notebooks/`. Do not edit them by ha
 | `q2_top20_ratio.csv` | Stops per collision for the 20 streets with the most collisions |
 | `q2_spearman_grid_2024_2026.csv` | Map-grid check: collisions vs stops, 2024-2026 |
 | `q2_sensitivity.csv` | Correlations with other thresholds and for each year |
-| `../figures/q2_streets_scatter.png` | Scatter plots: stops vs collisions and stops vs calls |
-| `../figures/q2_stops_per_collision.png` | Bar chart: stops per collision by street |
-| `../figures/q2_grid_maps_2024_2026.png` | Grid maps of collisions and traffic stops |
+| `../figures/q06/streets_scatter.png` | Scatter plots: stops vs collisions and stops vs calls |
+| `../figures/q06/stops_per_collision.png` | Bar chart: stops per collision by street |
+| `../figures/q06/grid_maps_2024_2026.png` | Grid maps of collisions and traffic stops |
 
 ## Questions 03 and 04: Berkeley traffic timing
 
 | Analysis | Figure | Tables |
 |---|---|---|
-| [03 · Collisions and traffic stops](../notebooks/03_collisions_and_traffic_stops.ipynb) | [Weekday and weekend profiles](../figures/traffic_timing/q03_collisions_and_stops.png) | [Data check](traffic_timing/q03_data_check.csv), [hourly shares](traffic_timing/q03_hourly_shares.csv), [peak hours](traffic_timing/q03_peak_hours.csv) |
-| [04 · Traffic calls and collisions](../notebooks/04_traffic_calls_and_collisions.ipynb) | [Hourly profiles](../figures/traffic_timing/q04_collisions_and_calls.png) | [Data check](traffic_timing/q04_data_check.csv), [call category audit](traffic_timing/call_category_audit.csv), [hourly shares](traffic_timing/q04_hourly_shares.csv), [peak hours](traffic_timing/q04_peak_hours.csv) |
+| [03 · Collisions and traffic stops](../notebooks/03_collisions_and_traffic_stops.ipynb) | [Weekday and weekend profiles](../figures/q03/collisions_and_stops.png) | [Data check](traffic_timing/q03_data_check.csv), [hourly shares](traffic_timing/q03_hourly_shares.csv), [peak hours](traffic_timing/q03_peak_hours.csv) |
+| [04 · Traffic calls and collisions](../notebooks/04_traffic_calls_and_collisions.ipynb) | [Hourly profiles](../figures/q04/collisions_and_calls.png) | [Data check](traffic_timing/q04_data_check.csv), [call category audit](traffic_timing/call_category_audit.csv), [hourly shares](traffic_timing/q04_hourly_shares.csv), [peak hours](traffic_timing/q04_peak_hours.csv) |
