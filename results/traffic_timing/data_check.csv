@@ -1,0 +1,4 @@
+file,source_time_columns,first_local_date,last_local_date,valid_time_rows,invalid_time_rows,total_rows
+collisions2011_2026.csv,DateTime (checked against Hour),2007-12-03,2026-11-01,16536,103,16639
+stopData2024.csv,StopDate + StopTime,2024-01-01,2026-05-26,10931,0,10931
+callsForService2021_2026.csv,CreateDatetime,2021-01-01,2026-09-25,351122,62,351184
