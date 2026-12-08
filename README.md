@@ -28,6 +28,10 @@ questions.
 
 ## Run the current analyses
 
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
+
+Binder opens the notebooks in JupyterLab using the repository's environment. Open an analysis notebook and select **Run All Cells**. The first launch may take several minutes.
+
 With Conda installed, run these commands from the repository root:
 
 ```bash

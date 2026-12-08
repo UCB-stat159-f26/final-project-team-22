@@ -5,6 +5,8 @@ subtitle: "An analysis of Berkeley Police Department public records"
 
 ## Overview
 
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
+
 Berkeley's collision, traffic stop, and calls-for-service records capture
 different aspects of what happens on city streets. We compare when those
 records peak, how stop reasons and outcomes vary across the week, and which
