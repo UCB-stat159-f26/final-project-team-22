@@ -8,3 +8,15 @@ Outcome
 I asked ChatGPT how to set up the website and verify that the notebooks
 run on Binder. I also asked for help with Python analysis, tests, and
 project documentation.
+
+Wutian — Claude (Opus 5.5)
+
+Example prompt (paraphrased)
+Does our repository meet the project requirements, and do my functions
+need more documentation?
+
+Outcome
+I used Claude to check the repository against the project instructions,
+add Raises sections and test docstrings to my Q05/Q06 code, and draft my
+reflection, which I then edited to reflect my own experience. I reviewed
+the changes and confirmed that all tests and my notebooks still ran.
