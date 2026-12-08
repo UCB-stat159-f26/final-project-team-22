@@ -14,3 +14,7 @@ _build/
 Thumbs.db
 .vscode/
 .idea/
+
+# Quarto
+.quarto/
+_site/

@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - notebooks/*.ipynb
+    - data/README.md
+    - results/README.md
+  resources:
+    - "figures/**/*.png"
+    - "results/**/*.csv"
+
+website:
+  title: "Berkeley Traffic Analysis"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Report
+      - text: Analyses
+        menu:
+          - href: notebooks/03_collisions_and_traffic_stops.ipynb
+            text: "03 · Collisions and stops by hour"
+          - href: notebooks/04_traffic_calls_and_collisions.ipynb
+            text: "04 · Traffic phone calls by hour"
+          - href: notebooks/05_late_night_weekend_stops.ipynb
+            text: "05 · Stop reasons and outcomes"
+          - href: notebooks/06_where_collisions_calls_stops.ipynb
+            text: "06 · Traffic events by street"
+      - href: data/README.md
+        text: Data
+      - href: results/README.md
+        text: Results
+
+format:
+  html:
+    theme: flatly
+    toc: true
+    code-fold: true
+
+execute:
+  enabled: false
