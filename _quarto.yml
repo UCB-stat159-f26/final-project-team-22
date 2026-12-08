@@ -32,6 +32,9 @@ website:
         text: Results
       - href: notebooks/about.ipynb
         text: About
+    right:
+      - href: https://github.com/UCB-stat159-f26/final-project-team-22
+        text: GitHub
 
 format:
   html:

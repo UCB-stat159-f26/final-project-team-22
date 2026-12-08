@@ -1,5 +1,9 @@
 # Berkeley Police Traffic and Enforcement Analysis
 
+[View the report](https://ucb-stat159-f26.github.io/final-project-team-22/) · [Main notebook](main.ipynb)
+
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
+
 This STAT 159/259 project uses public Berkeley Police Department records to
 study when and where traffic collisions, traffic-related calls for service, and
 traffic stops occur. It also examines how the recorded reasons and outcomes of
@@ -28,8 +32,6 @@ questions.
 
 ## Run the current analyses
 
-[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
-
 Binder opens the notebooks in JupyterLab using the repository's environment. Open an analysis notebook and select **Run All Cells**. The first launch may take several minutes.
 
 With Conda installed, run these commands from the repository root:
@@ -47,6 +49,19 @@ For interactive use, launch `conda run -n team22-berkeley jupyter lab` and selec
 **Run All Cells** in the notebook you want to run. Each notebook reads the
 shared CSVs in `data/` and saves outputs under `figures/` and `results/`.
 Batch execution uses a temporary directory for the executed notebook copies.
+
+## Preview the website
+
+Install [Quarto](https://quarto.org/docs/get-started/) and run one of these
+commands from the repository root:
+
+```bash
+quarto preview  # Open a local site and refresh it as files change
+make site       # Render a static build to _site/
+```
+
+Run `make all` first if you need to regenerate the figures and tables. Quarto
+uses the saved outputs when it renders the website.
 
 ## Repository layout
 

@@ -1,16 +1,26 @@
 # Data
 
-All raw data come from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/) (Open Data Portal) and are stored here unchanged.
+The shared CSV snapshots come from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/).
+The table reports the earliest and latest valid local dates found in the
+checked-in files. The date a file was first committed records when it entered
+this repository. The original download dates were not recorded here.
 
-| File | Dataset | Time covered | Rows | Location info | Used by |
-|---|---|---|---|---|---|
-| `stopData2020.csv` | Stop Data (RIPA) | Oct 2020 to Mar 2024 | 18,090 | Street address + lat/long | Q2 street analysis |
-| `stopData2024.csv` | Stop Data (RIPA) | Jan 2024 to May 2026 | 10,931 | Lat/long only | Q1; Q2 map check |
-| `useOfForce.csv` | Use of Force | see file | 9,934 | Block address | Charles's analysis |
-| `callsForService2021_2026.csv` | Calls for Service | Jan 2021 to Sep 2026 | 351,184 | Street address only | Q2 |
-| `collisions2011_2026.csv` | Collision Data (Traffic Safety) | 2011 to 2026 | 16,639 | Intersection name + map x/y | Q2 |
+| File | Berkeley PD source | Valid local dates | Rows with valid dates / total | First committed | Record unit and use |
+|---|---|---|---:|---|---|
+| `stopData2020.csv` | [Stop Data, Oct 2020–Dec 2023 catalog item](https://www.arcgis.com/home/item.html?id=35cc0ccb17ba400b93cba5db5a37b140) | 2020-10-01 to 2024-03-02 | 18,090 / 18,090 | 2026-11-25 | One person per row. Question 06 uses this file for the street analysis. |
+| `stopData2024.csv` | [Stop Data, 2024–Current catalog item](https://www.arcgis.com/home/item.html?id=078f7d987228453ca30cf7a99311d8de) | 2024-01-01 to 2026-05-26 | 10,931 / 10,931 | 2026-11-25 | One person per row. Used in Questions 03 and 05 and the Question 06 grid check. |
+| `useOfForce.csv` | [Use of Force portal](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/use-of-force) | 2021-01-02 to 2026-11-22 | 9,934 / 9,934 | 2026-11-25 | A source use-of-force record. Incident and subject identifiers may repeat. |
+| `callsForService2021_2026.csv` | [Calls for Service portal](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats) | 2021-01-01 to 2026-09-25 | 351,122 / 351,184 | 2026-12-01 | A source call record. Used in Questions 04 and 06. |
+| `collisions2011_2026.csv` | [Collision Data catalog item](https://www.arcgis.com/home/item.html?id=fcb1720b81844fed9d2212ffe2f35c74) | 2007-12-03 to 2026-11-01 | 16,536 / 16,639 | 2026-12-01 | A recorded collision. Used in Questions 03, 04, and 06. |
 
-Each row of the stop data is one **person** stopped (a stop with two people has two rows).
+The catalog titles and local date coverage can differ. The dates above are
+observed minima and maxima in the CSVs. See each notebook for its analysis
+window and exclusions.
+
+**Counting stops.** Question 03 counts one eligible Berkeley traffic stop per
+stop ID. Question 05 analyzes eligible person-level records, so a stop with
+multiple people can contribute more than one row. The two denominators reflect
+different questions.
 
 ## Columns we use
 
@@ -37,7 +47,7 @@ Each row of the stop data is one **person** stopped (a stop with two people has 
 
 | Column | Meaning |
 |---|---|
-| `Date`, `Time` | Local date and time of the collision (`DateTime` is in UTC, so we do not use it) |
+| `Date`, `Time` | Local date and time of the collision. Questions 03 and 04 convert the UTC `DateTime` field and verify the result against `Hour`. |
 | `Accident Location` | Intersection, e.g. "Ashby Avenue & Shattuck Avenue" |
 | `x`, `y` | Location in Web Mercator metres (converted to lat/long with `src/locations.py`) |
 | `Injury Severity` | No injury, minor, serious, fatal, ... |
