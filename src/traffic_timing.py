@@ -11,3 +11,11 @@ def collision_time(epoch_ms: pd.Series) -> pd.Series:
     """
     values = pd.to_numeric(epoch_ms, errors="coerce")
     return pd.to_datetime(values, unit="ms", utc=True).dt.tz_convert(LOCAL_ZONE).dt.tz_localize(None)
+
+
+def stop_time(dates: pd.Series, times: pd.Series) -> pd.Series:
+    """Combine aligned MM/DD/YYYY and HH:MM string Series from Stop Data.
+
+    Return a Berkeley wall-clock datetime Series. Invalid entries become NaT.
+    """
+    return pd.to_datetime(dates + " " + times, format="%m/%d/%Y %H:%M", errors="coerce")
