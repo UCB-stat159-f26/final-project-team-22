@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: _site
   render:
-    - index.qmd
+    - main.ipynb
     - notebooks/*.ipynb
     - data/README.md
     - results/README.md
@@ -14,7 +14,7 @@ website:
   title: "Berkeley Traffic Analysis"
   navbar:
     left:
-      - href: index.qmd
+      - href: main.ipynb
         text: Report
       - text: Analyses
         menu:

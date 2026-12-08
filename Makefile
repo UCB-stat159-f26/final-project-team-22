@@ -3,7 +3,7 @@
 CONDA ?= conda
 ENV_NAME := team22-berkeley
 RUN ?= $(CONDA) run --no-capture-output -n $(ENV_NAME)
-NOTEBOOKS := $(sort $(wildcard notebooks/*.ipynb))
+NOTEBOOKS := main.ipynb $(sort $(wildcard notebooks/*.ipynb))
 
 .PHONY: env all test notebooks
 
