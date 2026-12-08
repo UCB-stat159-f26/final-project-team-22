@@ -71,6 +71,11 @@ def assign_time_period(hour, weekday, night_start=22, night_end=6):
     -------
     pandas.Series of str
         One of the labels in ``PERIOD_ORDER`` for each stop.
+
+    Raises
+    ------
+    ValueError
+        If any hour is outside 0-23 or any weekday is outside 0-6.
     """
     hour = pd.Series(hour).reset_index(drop=True)
     weekday = pd.Series(weekday).reset_index(drop=True)
@@ -150,6 +155,11 @@ def chi_square_summary(table):
         ``chi2`` (float), ``dof`` (int), ``p_value`` (float),
         ``cramers_v`` (float, 0 = no association, 1 = perfect) and
         ``n`` (int, total count).
+
+    Raises
+    ------
+    ValueError
+        If ``table`` is not 2-D or has fewer than 2 rows or 2 columns.
     """
     observed = np.asarray(table, dtype=float)
     if observed.ndim != 2 or min(observed.shape) < 2:
