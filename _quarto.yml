@@ -18,6 +18,8 @@ website:
         text: Report
       - text: Analyses
         menu:
+          - href: notebooks/01_stop_data_analysis.ipynb
+            text: "01 · Analysis of calls for service v. non-calls for service"
           - href: notebooks/03_collisions_and_traffic_stops.ipynb
             text: "03 · Collisions and stops by hour"
           - href: notebooks/04_traffic_calls_and_collisions.ipynb
