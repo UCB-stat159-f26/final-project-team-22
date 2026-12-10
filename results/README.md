@@ -1,9 +1,25 @@
 # Results and figures
 
-The notebooks linked below generate the tables in `results/q03/` through
+The notebooks linked below generate the tables in `results/q01/` through
 `results/q06/` and the figures in `figures/q03/` through `figures/q06/`.
 To refresh an output, rerun its notebook.
 
+
+## Question 01: Stop duration by call-for-service status
+
+[Analysis notebook](../notebooks/01_stop_data_analysis.ipynb)
+
+| File | What it contains |
+|---|---|
+| [`q01/mannwhitneyu_result.txt`](q01/mannwhitneyu_result.txt) | Mann–Whitney U test statistic and p-value |
+
+## Question 02: Recorded sex and race in use-of-force records
+
+[Analysis notebook](../notebooks/02_sex_race_use_of_force.ipynb)
+
+| File | What it contains |
+|---|---|
+| [`q02/chi_square_contingency_results.txt`](q02/chi_square_contingency_results.txt) | Chi-square test statistic and p-value |
 
 ## Question 03: Collisions and traffic stops by hour
 

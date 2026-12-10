@@ -1,0 +1,4 @@
+Chi-Square Contingency Test Results
+----------------------------------
+Statistic: 25.904117763285512
+P-value:   0.000524
