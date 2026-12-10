@@ -15,6 +15,7 @@ To refresh an output, rerun its notebook.
 | [`q03/hourly_shares.csv`](q03/hourly_shares.csv) | Hourly counts and shares on weekdays and weekends |
 | [`q03/peak_hours.csv`](q03/peak_hours.csv) | Sample sizes and peak hours by day type |
 | [`../figures/q03/collisions_and_stops.png`](../figures/q03/collisions_and_stops.png) | Hourly collision and stop profiles by day type |
+| [`../figures/q03/hourly_gap_heatmap.png`](../figures/q03/hourly_gap_heatmap.png) | Hourly stop-minus-collision shares by day group |
 
 ## Question 04: Traffic phone calls and collisions by hour
 
@@ -27,6 +28,7 @@ To refresh an output, rerun its notebook.
 | [`q04/hourly_shares.csv`](q04/hourly_shares.csv) | Hourly counts and shares for calls and collisions |
 | [`q04/peak_hours.csv`](q04/peak_hours.csv) | Sample sizes and peak hours |
 | [`../figures/q04/collisions_and_calls.png`](../figures/q04/collisions_and_calls.png) | Hourly traffic phone call and collision profiles |
+| [`../figures/q04/hourly_share_gap.png`](../figures/q04/hourly_share_gap.png) | Hourly phone-call-minus-collision shares |
 
 ## Question 05: Night and weekend traffic stops
 
