@@ -1,7 +1,7 @@
 # Results and figures
 
 The notebooks linked below generate the tables in `results/q01/` through
-`results/q06/` and the figures in `figures/q03/` through `figures/q06/`.
+`results/q06/` and the figures in `figures/q01/` through `figures/q06/`.
 To refresh an output, rerun its notebook.
 
 
@@ -11,7 +11,10 @@ To refresh an output, rerun its notebook.
 
 | File | What it contains |
 |---|---|
-| [`q01/mannwhitneyu_result.txt`](q01/mannwhitneyu_result.txt) | Mann–Whitney U test statistic and p-value |
+| [`q01/duration_summary.csv`](q01/duration_summary.csv) | Stop counts, mean, quartiles, 95th percentile, maximum, and skewness of duration by group |
+| [`q01/mannwhitneyu_result.txt`](q01/mannwhitneyu_result.txt) | Mann–Whitney U statistic, p-value, and probability of superiority |
+| [`q01/sensitivity_by_source.csv`](q01/sensitivity_by_source.csv) | The same comparison within each stop export |
+| [`../figures/q01/stop_duration_distribution.png`](../figures/q01/stop_duration_distribution.png) | Cumulative distribution and box plots of stop duration by group |
 
 ## Question 02: Recorded sex and race in use-of-force records
 
@@ -19,7 +22,11 @@ To refresh an output, rerun its notebook.
 
 | File | What it contains |
 |---|---|
-| [`q02/chi_square_contingency_results.txt`](q02/chi_square_contingency_results.txt) | Chi-square test statistic and p-value |
+| [`q02/contingency_table.csv`](q02/contingency_table.csv) | Race-by-sex counts, totals, and percentage of women |
+| [`q02/chi_square_contingency_results.txt`](q02/chi_square_contingency_results.txt) | Chi-square statistic, degrees of freedom, p-value, and Cramér's V |
+| [`q02/adjusted_residuals.csv`](q02/adjusted_residuals.csv) | Observed and expected counts of women and adjusted standardized residuals |
+| [`q02/sensitivity_pooled_groups.csv`](q02/sensitivity_pooled_groups.csv) | Test repeated after combining the three smallest groups |
+| [`../figures/q02/sex_by_race.png`](../figures/q02/sex_by_race.png) | Share of women by race and adjusted residuals |
 
 ## Question 03: Collisions and traffic stops by hour
 
