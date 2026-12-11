@@ -1,0 +1,3 @@
+Source,Call-associated stops,Other stops,Median call-associated (min),Median other (min),Probability of superiority,P-value
+stopData2020.csv,6147,11410,18.0,8.0,0.718,< 1e-300
+stopData2024.csv,2457,8193,20.0,8.0,0.771,< 1e-300

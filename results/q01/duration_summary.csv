@@ -1,0 +1,3 @@
+Group,Stops,Mean,Q1,Median,Q3,P95,Max,Skewness
+Call-associated stops,8604,24.0,10.0,19.5,30.0,60.0,1440,16.49
+Other recorded stops,19603,11.14,5.0,8.0,10.0,30.0,1240,39.04
