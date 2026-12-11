@@ -20,3 +20,7 @@ I used Claude to check the repository against the project instructions,
 add Raises sections and test docstrings to my Q05/Q06 code, and draft my
 reflection, which I then edited to reflect my own experience. I reviewed
 the changes and confirmed that all tests and my notebooks still ran.
+
+Charles — No AI tools
+
+Charles reported that he did not use AI tools for his part of the project.
