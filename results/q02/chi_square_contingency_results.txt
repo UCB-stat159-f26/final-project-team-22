@@ -1,4 +1,8 @@
 Chi-Square Contingency Test Results
 ----------------------------------
+Records:   1887
 Statistic: 25.904117763285512
+Degrees of freedom: 7
 P-value:   0.000524
+Cramer's V: 0.117
+Cells with expected count below 5: 3
