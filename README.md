@@ -19,7 +19,7 @@ The analyses use shared files from the Berkeley Police Transparency Hub. See the
 | 05 | [How do reasons and outcomes differ for late-night and weekend traffic stops?](notebooks/05_late_night_weekend_stops.ipynb) |
 | 06 | [Do streets with more collisions and traffic calls also have more traffic stops?](notebooks/06_where_collisions_calls_stops.ipynb) |
 
-The [results index](results/README.md) links to the figures and summary tables for questions 01 and 03 through 06. The data describe recorded events and enforcement activity. Read the notebook's definitions before comparing counts across questions.
+The [results index](results/README.md) links to the figures and summary tables for questions 01 through 06. The data describe recorded events and enforcement activity. Read the notebook's definitions before comparing counts across questions.
 
 ## Run the current analyses
 
@@ -57,8 +57,6 @@ Run `make all` first if you need to regenerate the figures and tables. Quarto us
 | [`tests/`](tests/) | Unit tests for the analysis functions |
 | [`figures/`](figures/) | Generated figures grouped by question |
 | [`results/`](results/README.md) | Generated tables grouped by question and an output index |
-
-For questions 01 and 02, add `01_<topic>.ipynb` or `02_<topic>.ipynb` in `notebooks/`. Use the matching question folder for any generated figures and tables, and add links to the applicable output in the results index.
 
 ## License
 

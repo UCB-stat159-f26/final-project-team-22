@@ -1,4 +1,7 @@
 Mann Whitney Rank-Sum Test Results
 ----------------------------------
+Call-associated stops: 8604
+Other recorded stops:  19603
 Statistic: 123901837.0
-P-value:   0.000000
+P-value:   < 1e-300
+Probability of superiority: 0.735

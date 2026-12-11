@@ -1,0 +1,3 @@
+Table,Chi-square,df,P-value,Cells with expected < 5
+All 8 groups,25.9,7,0.000524,3
+Small groups combined into Other,24.42,4,6.6e-05,0
