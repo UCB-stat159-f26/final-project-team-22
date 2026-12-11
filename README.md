@@ -49,8 +49,6 @@ Run `make all` first if you need to regenerate the figures and tables. Quarto us
 
 ## Repository layout
 
-## Repository layout
-
 ```
 final-project-team-22/
 ├── README.md                 Project overview and how to run the analysis
