@@ -1,0 +1,5 @@
+panel,series,peak_hour,peak_count,second_hour,second_count,three_hour_window,window_share
+Weekdays,Collisions,17:00,164,16:00,129,15:00–17:59,0.2564935064935065
+Weekends,Collisions,16:00,34,13:00,32,12:00–14:59,0.2156398104265403
+Weekdays,Traffic stops,13:00,384,08:00,378,08:00–10:59,0.19695831768681937
+Weekends,Traffic stops,22:00,133,20:00,122,20:00–22:59,0.2380649267982177
