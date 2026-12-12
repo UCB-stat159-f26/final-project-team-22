@@ -19,9 +19,9 @@ website:
       - text: Analyses
         menu:
           - href: notebooks/01_stop_data_analysis.ipynb
-            text: "01 · Analysis of calls for service v. non-calls for service"
+            text: "01 · Stop duration by call status"
           - href: notebooks/02_sex_race_use_of_force.ipynb
-            text: "02 · Association between sex and race among people who were subject to use of force"
+            text: "02 · Race and sex in use-of-force records"
           - href: notebooks/03_collisions_and_traffic_stops.ipynb
             text: "03 · Collisions and stops by hour"
           - href: notebooks/04_traffic_calls_and_collisions.ipynb
