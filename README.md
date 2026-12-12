@@ -87,7 +87,12 @@ final-project-team-22/
 
 Questions 03 and 04 share the [traffic timing module](src/traffic_timing.py) and its [unit tests](tests/test_traffic_timing.py).
 
-`figures/` holds the plots and `results/` holds the numbers behind them, such as summary tables and test statistics. Both are created by running the notebooks, and the main report reads from them without recomputing anything. The [results index](results/README.md) lists every file and what it contains.
+`figures/` holds the plots and `results/` holds the numbers behind them, such as summary tables and test statistics. The analysis notebooks generate both sets of outputs. The main report embeds the saved figures and links to the corresponding result files. The [results index](results/README.md) lists every file and what it contains.
+
+## Team Contributions and Reflections
+
+See the [About notebook](notebooks/about.ipynb) for each team member's
+contributions and reflections on the analysis, collaboration, and reproducibility.
 
 ## License
 
