@@ -1,0 +1,7 @@
+StopType,Group,n,median_minutes,share_within_call_status
+Bicycle,Call-associated stops,94,15.0,0.01092515109251511
+Bicycle,Other recorded stops,378,8.0,0.01928276284242208
+Pedestrian,Call-associated stops,7242,20.0,0.8417015341701534
+Pedestrian,Other recorded stops,2215,10.0,0.1129929092485844
+Vehicle,Call-associated stops,1268,10.0,0.14737331473733148
+Vehicle,Other recorded stops,17010,8.0,0.8677243279089936
