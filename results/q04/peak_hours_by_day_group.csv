@@ -1,0 +1,5 @@
+question,panel,series,start_date,end_date,n,peak_count,peak_hours,peak_share
+Q4,Weekdays,Collisions,2021-01-01,2026-09-25,3645,330,17:00,0.09053497942386832
+Q4,Weekends,Collisions,2021-01-01,2026-09-25,1113,86,13:00,0.07726864330637916
+Q4,Weekdays,Traffic phone calls,2021-01-01,2026-09-25,4059,378,17:00,0.09312638580931264
+Q4,Weekends,Traffic phone calls,2021-01-01,2026-09-25,1713,147,15:00,0.08581436077057793
