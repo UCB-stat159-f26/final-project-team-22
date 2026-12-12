@@ -3,6 +3,8 @@
 Used by notebooks/03_collisions_and_traffic_stops.ipynb and
 notebooks/04_traffic_calls_and_collisions.ipynb.
 """
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
 import pandas as pd
 
 # All times are converted to Berkeley local (wall-clock) time
@@ -216,3 +218,80 @@ def hourly_profile(times: pd.Series) -> pd.DataFrame:
     # Convert counts to each hour's share of all valid records
     return pd.DataFrame({"hour": range(24), "count": counts.to_numpy(),
                          "share": counts.to_numpy() / counts.sum()})
+
+
+def _plot_timing_panel(ax, hourly, peaks, palette, highlight_peaks):
+    """Draw an hourly profile for one day group.
+
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes
+        Axes to draw on.
+    hourly, peaks : pandas.DataFrame
+        Hourly observations and peak summaries for this group.
+    palette : dict of str to str
+        Plot colors by series name.
+    highlight_peaks : bool
+        Whether to mark all hours tied for the maximum count.
+
+    Returns
+    -------
+    None
+        Draws on the provided axes.
+    """
+    for label, line in hourly.groupby("series", sort=False):
+        stats = peaks.loc[peaks.series.eq(label)].iloc[0]
+        ax.plot(
+            line.hour, line.share, color=palette[label], linewidth=2, marker="o", markersize=3,
+            label=f"{label} · n={stats.n:,} · peak {stats.peak_hours}",
+        )
+        if highlight_peaks:
+            peak = line.loc[line["count"].eq(line["count"].max())]
+            ax.scatter(peak.hour, peak.share, color=palette[label], s=42, zorder=3)
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.xaxis.grid(False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), frameon=False)
+
+
+def plot_timing(hourly, peaks, panels, title, path, palette, *, highlight_peaks=False):
+    """Plot and save hourly shares with sample sizes and peak hours.
+
+    Parameters
+    ----------
+    hourly, peaks : pandas.DataFrame
+        Hourly profiles and peak summaries for a single research question.
+    panels : sequence of str
+        Day-group labels in plotting order.
+    title : str
+        Figure title, shown above the shared date window.
+    path : str or pathlib.Path
+        Output image path.
+    palette : dict of str to str
+        Plot colors by series name.
+    highlight_peaks : bool, optional
+        Whether to mark peak hours. Defaults to False.
+
+    Returns
+    -------
+    None
+        Saves the figure and displays it inline.
+    """
+    hourly = hourly.loc[hourly.panel.isin(panels)]
+    peaks = peaks.loc[peaks.panel.isin(panels)]
+    fig, axes = plt.subplots(
+        1, len(panels), figsize=(12 if len(panels) == 2 else 8, 4.6),
+        sharey=True, squeeze=False, layout="constrained",
+    )
+    first = peaks.iloc[0]
+    fig.suptitle(f"{title}\n{first.start_date} to {first.end_date}", fontsize=14)
+    for ax, panel in zip(axes[0], panels):
+        _plot_timing_panel(
+            ax, hourly.loc[hourly.panel.eq(panel)], peaks.loc[peaks.panel.eq(panel)],
+            palette, highlight_peaks,
+        )
+        ax.set_title(panel, loc="left", fontsize=11)
+        ax.set(xlim=(0, 23), ylim=(0, hourly.share.max() * 1.12),
+               xticks=[0, 3, 6, 9, 12, 15, 18, 21, 23], xlabel="Berkeley local hour")
+    axes[0, 0].set_ylabel("Share of records (%)")
+    fig.savefig(path, bbox_inches="tight")
+    plt.show()
