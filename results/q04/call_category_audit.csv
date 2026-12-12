@@ -7,11 +7,11 @@ Full CSV (all rows),CFS TRFHAZ - Traffic Hazard,CHP Transfer,1,False
 Full CSV (all rows),CFS TRFHAZ - Traffic Hazard,Officer Initiated,223,False
 Full CSV (all rows),CFS TRFHAZ - Traffic Hazard,On View,1,False
 Full CSV (all rows),CFS TRFHAZ - Traffic Hazard,Telephone,2040,True
-Q2 window (valid times),CFS 23103 - Reckless Vehicle,911 Call,1585,True
-Q2 window (valid times),CFS 23103 - Reckless Vehicle,Officer Initiated,33,False
-Q2 window (valid times),CFS 23103 - Reckless Vehicle,Telephone,1332,True
-Q2 window (valid times),CFS TRFHAZ - Traffic Hazard,911 Call,815,True
-Q2 window (valid times),CFS TRFHAZ - Traffic Hazard,CHP Transfer,1,False
-Q2 window (valid times),CFS TRFHAZ - Traffic Hazard,Officer Initiated,223,False
-Q2 window (valid times),CFS TRFHAZ - Traffic Hazard,On View,1,False
-Q2 window (valid times),CFS TRFHAZ - Traffic Hazard,Telephone,2040,True
+Q4 window (valid times),CFS 23103 - Reckless Vehicle,911 Call,1585,True
+Q4 window (valid times),CFS 23103 - Reckless Vehicle,Officer Initiated,33,False
+Q4 window (valid times),CFS 23103 - Reckless Vehicle,Telephone,1332,True
+Q4 window (valid times),CFS TRFHAZ - Traffic Hazard,911 Call,815,True
+Q4 window (valid times),CFS TRFHAZ - Traffic Hazard,CHP Transfer,1,False
+Q4 window (valid times),CFS TRFHAZ - Traffic Hazard,Officer Initiated,223,False
+Q4 window (valid times),CFS TRFHAZ - Traffic Hazard,On View,1,False
+Q4 window (valid times),CFS TRFHAZ - Traffic Hazard,Telephone,2040,True
