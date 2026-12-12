@@ -37,6 +37,26 @@ def collision_time(epoch_ms: pd.Series) -> pd.Series:
     return pd.to_datetime(values, unit="ms", utc=True).dt.tz_convert(LOCAL_ZONE).dt.tz_localize(None)
 
 
+def collision_csv_time(timestamps: pd.Series) -> pd.Series:
+    """Convert collision CSV DateTime strings from UTC to Berkeley local time.
+
+    Parameters
+    ----------
+    timestamps : pandas.Series
+        UTC strings in MM/DD/YYYY h:mm:ss AM/PM format.
+
+    Returns
+    -------
+    pandas.Series
+        Timezone-naive local datetimes with the original index. Missing or
+        invalid strings become NaT.
+    """
+    utc = pd.to_datetime(
+        timestamps, format="%m/%d/%Y %I:%M:%S %p", utc=True, errors="coerce"
+    )
+    return utc.dt.tz_convert(LOCAL_ZONE).dt.tz_localize(None)
+
+
 def stop_time(dates: pd.Series, times: pd.Series) -> pd.Series:
     """Combine aligned MM/DD/YYYY and HH:MM string Series from Stop Data.
 

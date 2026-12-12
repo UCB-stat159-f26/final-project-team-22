@@ -1,7 +1,7 @@
 import pandas as pd
 
 from src.traffic_timing import (
-    call_time, collision_time, common_dates, hourly_profile, stop_time,
+    call_time, collision_csv_time, collision_time, common_dates, hourly_profile, stop_time,
     traffic_calls, traffic_stops,
 )
 
@@ -9,6 +9,24 @@ from src.traffic_timing import (
 def test_collision_hour():
     """Check that a known collision epoch converts to the expected local hour."""
     assert collision_time(pd.Series([1641094680000])).iloc[0].hour == 19
+
+
+def test_collision_csv_time_converts_utc_across_dates_and_seasons():
+    """Check the CSV format, date rollover, and winter and summer offsets."""
+    timestamps = pd.Series(
+        ["1/2/2022 3:38:00 AM", "6/10/2022 6:19:00 PM"], index=["winter", "summer"]
+    )
+    expected = pd.Series(pd.to_datetime(["2022-01-01 19:38", "2022-06-10 11:19"]),
+                         index=timestamps.index)
+    result = collision_csv_time(timestamps)
+    pd.testing.assert_series_equal(result, expected, check_dtype=False)
+    assert result.dt.tz is None
+
+
+def test_collision_csv_time_rejects_missing_and_invalid_strings():
+    """Check that blanks, missing values, and malformed dates become NaT."""
+    values = pd.Series(["", None, "invalid", "2/30/2022 3:38:00 AM"])
+    assert collision_csv_time(values).isna().all()
 
 
 def test_call_offsets_and_missing_offset():
