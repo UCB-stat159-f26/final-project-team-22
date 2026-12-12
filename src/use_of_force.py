@@ -6,10 +6,18 @@ from scipy.stats import norm
 
 
 def bonferroni_residual_comparisons(female_residual: pd.Series) -> pd.DataFrame:
-    """Return approximate two-sided p-values and Bonferroni decisions.
+    """Compute approximate two-sided p-values and Bonferroni decisions.
 
-    Pass one unrounded adjusted residual per racial group, indexed by race.
-    Decisions use a family-wise significance level of 0.05.
+    Parameters
+    ----------
+    female_residual : pandas.Series
+        One unrounded adjusted residual per racial group, indexed by race.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Residuals, unadjusted and adjusted p-values, and decisions at a
+        family-wise significance level of 0.05, ordered by adjusted p-value.
     """
     p_value = 2 * norm.sf(female_residual.abs())
     p_adjusted = np.minimum(1, len(female_residual) * p_value)

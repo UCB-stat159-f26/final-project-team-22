@@ -4,11 +4,20 @@ import pandas as pd
 
 
 def summarize_duration_by_type(stops: pd.DataFrame) -> pd.DataFrame:
-    """Return counts, medians, and shares by stop type and call status.
+    """Summarize stop duration by stop type and call status.
 
-    The input contains one row per stop with a harmonized StopType, a
-    call-status Group, and a StopDuration in minutes. Shares use the number
-    of stops with a recorded type in each call-status group as the denominator.
+    Parameters
+    ----------
+    stops : pandas.DataFrame
+        One row per stop with harmonized StopType, call-status Group, and
+        StopDuration in minutes.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Counts, median durations, and shares by stop type and call status.
+        Shares use stops with a recorded type in each call-status group as
+        the denominator.
     """
     summary = (
         stops.groupby(["StopType", "Group"], observed=True)["StopDuration"]
