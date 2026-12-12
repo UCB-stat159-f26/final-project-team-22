@@ -4,7 +4,7 @@
 
 [![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
 
-This STAT 159/259 project uses public Berkeley Police Department records to study when and where traffic collisions, traffic-related calls for service, and traffic stops occur. It also examines how the recorded reasons and outcomes of traffic stops vary by time of day and day of week.
+This STAT 159/259 project uses public Berkeley Police Department records to study when and where traffic collisions, traffic-related calls for service, and traffic stops occur. It also compares stop durations, examines recorded demographics in use-of-force records, and studies how stop reasons and outcomes vary across the week.
 
 Comparing these records helps show when and where reported traffic incidents
 and police activity coincide, and how recorded encounters differ by
@@ -12,6 +12,15 @@ circumstance. These patterns help identify what the public records can explain
 and where additional information, such as traffic volume, is needed.
 
 The analyses use shared files from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/). See the [data inventory and codebook](data/README.md) for the source files and definitions. Analysis windows, filters, and counting units are documented in each notebook.
+
+## Data sources
+
+| Dataset | Research questions |
+|---|---|
+| Stop Data | Q01, Q03, Q05, Q06 |
+| Use of Force | Q02 |
+| Collision Data | Q03, Q04, Q06 |
+| Calls for Service | Q04, Q06 |
 
 ## Research questions
 
@@ -25,6 +34,19 @@ The analyses use shared files from the [Berkeley Police Transparency Hub](https:
 | 06 | [Do streets with more collisions and traffic calls also have more traffic stops?](notebooks/06_where_collisions_calls_stops.ipynb) |
 
 The [results index](results/README.md) links to the figures and summary tables for questions 01 through 06. The data describe recorded events and enforcement activity. Read the notebook's definitions before comparing counts across questions.
+
+## Analysis workflow and validation
+
+1. The analysis notebooks read the CSV snapshots from [data/](data/README.md)
+   and use the reusable functions in [src/](src/README.md).
+2. The notebooks generate figures and numerical results. The
+   [main report](main.ipynb) summarizes the findings using those saved outputs.
+3. Quarto renders the site. GitHub Actions builds and publishes it to GitHub Pages.
+
+The [unit tests](tests/README.md) check timestamp conversion, filtering,
+deduplication, and statistical summaries using small examples. Q03 and Q04 also
+compare converted collision hours against the export's recorded hour. Run
+`make all` to test the functions and execute the full analysis.
 
 ## Run the current analyses
 
@@ -74,12 +96,14 @@ final-project-team-22/
 │   ├── 06_where_collisions_calls_stops.ipynb
 │   └── about.ipynb            Contributions and reflections
 ├── src/                       Reusable Python functions imported by the notebooks
+│   ├── README.md               Module overview and usage
 │   ├── stop_duration.py       Stop duration summaries by stop type (Q01)
 │   ├── use_of_force.py        Bonferroni-adjusted residual comparisons (Q02)
 │   ├── traffic_timing.py      Time conversion and filtering (Q03, Q04)
 │   ├── traffic_stops.py       Stop periods, reasons, and outcomes (Q05)
 │   └── locations.py           Street name matching (Q06)
 ├── tests/                     Unit tests for the functions in src/ (run with make test)
+│   └── README.md               Test coverage and commands
 ├── figures/q01/ … q06/        Generated plots (.png), one folder per question
 └── results/q01/ … q06/        Generated tables and test results (.csv, .txt), one folder per question
     └── README.md              Index of every figure and table
