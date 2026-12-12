@@ -12,7 +12,7 @@ The analyses use shared files from the Berkeley Police Transparency Hub. See the
 
 | Question | Analysis |
 |------------------------------------|------------------------------------|
-| 01 | [Do calls for service result in longer stops?](notebooks/01_stop_data_analysis.ipynb) |
+| 01 | [Do stops that respond to a call for service last longer than other recorded stops?](notebooks/01_stop_data_analysis.ipynb) |
 | 02 | [Association between race and sex among people subject to use of force](notebooks/02_sex_race_use_of_force.ipynb) |
 | 03 | [When do collisions and traffic stops peak on weekdays and weekends?](notebooks/03_collisions_and_traffic_stops.ipynb) |
 | 04 | [How do the hourly patterns of traffic phone calls and collisions compare?](notebooks/04_traffic_calls_and_collisions.ipynb) |
@@ -69,6 +69,8 @@ final-project-team-22/
 │   ├── 06_where_collisions_calls_stops.ipynb
 │   └── about.ipynb           Contributions and reflections
 ├── src/                      Reusable Python functions imported by the notebooks
+│   ├── stop_duration.py      Stop duration summaries by stop type (Q01)
+│   ├── use_of_force.py        Bonferroni-adjusted residual comparisons (Q02)
 │   ├── traffic_timing.py     Time conversion and filtering (Q03, Q04)
 │   ├── traffic_stops.py      Stop periods, reasons, and outcomes (Q05)
 │   └── locations.py          Street name matching (Q06)
