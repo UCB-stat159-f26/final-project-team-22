@@ -18,7 +18,7 @@ The analyses use shared files from the Berkeley Police Transparency Hub. See the
 | Question | Analysis |
 |------------------------------------|------------------------------------|
 | 01 | [Do stops that respond to a call for service last longer than other recorded stops?](notebooks/01_stop_data_analysis.ipynb) |
-| 02 | [Association between race and sex among people subject to use of force](notebooks/02_sex_race_use_of_force.ipynb) |
+| 02 | [Is recorded sex associated with recorded race among people who were subject to use of force?](notebooks/02_sex_race_use_of_force.ipynb) |
 | 03 | [When do collisions and traffic stops peak on weekdays and weekends?](notebooks/03_collisions_and_traffic_stops.ipynb) |
 | 04 | [How do the hourly patterns of traffic phone calls and collisions compare?](notebooks/04_traffic_calls_and_collisions.ipynb) |
 | 05 | [How do reasons and outcomes differ for late-night and weekend traffic stops?](notebooks/05_late_night_weekend_stops.ipynb) |
@@ -56,33 +56,33 @@ Run `make all` first if you need to regenerate the figures and tables. Quarto us
 
 ```
 final-project-team-22/
-├── README.md                 Project overview and how to run the analysis
-├── main.ipynb                Main report (summarizes all six questions)
-├── environment.yml           Conda environment with all dependencies
-├── Makefile                  make env, make all, make test, make notebooks, make site
-├── _quarto.yml               Website configuration
-├── LICENSE                   MIT for code, CC BY 4.0 for text and figures
-├── ai-documentation.txt      How each team member used AI tools
-├── data/                     Raw CSV exports from the Berkeley Police Transparency Hub
-│   └── README.md             Data inventory and column definitions
-├── notebooks/                One analysis notebook per question, plus the About page
+├── README.md                  Project overview and how to run the analysis
+├── main.ipynb                 Main report (summarizes all six questions)
+├── environment.yml            Conda environment with all dependencies
+├── Makefile                   make env, make all, make test, make notebooks, make site
+├── _quarto.yml                Website configuration
+├── LICENSE                    MIT for code, CC BY 4.0 for text and figures
+├── ai-documentation.txt       How each team member used AI tools
+├── data/                      Raw CSV exports from the Berkeley Police Transparency Hub
+│   └── README.md              Data inventory and column definitions
+├── notebooks/                 One analysis notebook per question, plus the About page
 │   ├── 01_stop_data_analysis.ipynb
 │   ├── 02_sex_race_use_of_force.ipynb
 │   ├── 03_collisions_and_traffic_stops.ipynb
 │   ├── 04_traffic_calls_and_collisions.ipynb
 │   ├── 05_late_night_weekend_stops.ipynb
 │   ├── 06_where_collisions_calls_stops.ipynb
-│   └── about.ipynb           Contributions and reflections
-├── src/                      Reusable Python functions imported by the notebooks
-│   ├── stop_duration.py      Stop duration summaries by stop type (Q01)
+│   └── about.ipynb            Contributions and reflections
+├── src/                       Reusable Python functions imported by the notebooks
+│   ├── stop_duration.py       Stop duration summaries by stop type (Q01)
 │   ├── use_of_force.py        Bonferroni-adjusted residual comparisons (Q02)
-│   ├── traffic_timing.py     Time conversion and filtering (Q03, Q04)
-│   ├── traffic_stops.py      Stop periods, reasons, and outcomes (Q05)
-│   └── locations.py          Street name matching (Q06)
-├── tests/                    Unit tests for the functions in src/ (run with make test)
-├── figures/q01/ … q06/       Generated plots (.png), one folder per question
-└── results/q01/ … q06/       Generated tables and test results (.csv, .txt), one folder per question
-    └── README.md             Index of every figure and table
+│   ├── traffic_timing.py      Time conversion and filtering (Q03, Q04)
+│   ├── traffic_stops.py       Stop periods, reasons, and outcomes (Q05)
+│   └── locations.py           Street name matching (Q06)
+├── tests/                     Unit tests for the functions in src/ (run with make test)
+├── figures/q01/ … q06/        Generated plots (.png), one folder per question
+└── results/q01/ … q06/        Generated tables and test results (.csv, .txt), one folder per question
+    └── README.md              Index of every figure and table
 ```
 
 Questions 03 and 04 share the [traffic timing module](src/traffic_timing.py) and its [unit tests](tests/test_traffic_timing.py).

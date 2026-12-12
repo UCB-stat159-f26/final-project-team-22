@@ -14,8 +14,8 @@ To refresh an output, rerun its notebook.
 | [`q01/duration_summary.csv`](q01/duration_summary.csv) | Stop counts, mean, quartiles, 95th percentile, maximum, and skewness of duration by group |
 | [`q01/mannwhitneyu_result.txt`](q01/mannwhitneyu_result.txt) | Mann–Whitney U statistic, p-value, and probability of superiority |
 | [`q01/sensitivity_by_source.csv`](q01/sensitivity_by_source.csv) | The same comparison within each stop export |
-| [`../figures/q01/stop_duration_distribution.png`](../figures/q01/stop_duration_distribution.png) | Cumulative distribution and box plots of stop duration by group |
 | [`q01/duration_by_stop_type.csv`](q01/duration_by_stop_type.csv) | Sample sizes, median durations, and stop-type shares by call status |
+| [`../figures/q01/stop_duration_distribution.png`](../figures/q01/stop_duration_distribution.png) | Cumulative distribution and box plots of stop duration by group |
 | [`../figures/q01/duration_by_stop_type.png`](../figures/q01/duration_by_stop_type.png) | Median durations by stop type and call status, with sample sizes |
 
 ## Question 02: Recorded sex and race in use-of-force records
@@ -28,8 +28,8 @@ To refresh an output, rerun its notebook.
 | [`q02/chi_square_contingency_results.txt`](q02/chi_square_contingency_results.txt) | Chi-square statistic, degrees of freedom, p-value, and Cramér's V |
 | [`q02/adjusted_residuals.csv`](q02/adjusted_residuals.csv) | Observed and expected counts of women and adjusted standardized residuals |
 | [`q02/sensitivity_pooled_groups.csv`](q02/sensitivity_pooled_groups.csv) | Test repeated after combining the three smallest groups |
-| [`../figures/q02/sex_by_race.png`](../figures/q02/sex_by_race.png) | Share of women by race and adjusted residuals |
 | [`q02/bonferroni_residuals.csv`](q02/bonferroni_residuals.csv) | Two-sided residual comparisons with Bonferroni-adjusted p-values |
+| [`../figures/q02/sex_by_race.png`](../figures/q02/sex_by_race.png) | Share of women by race and adjusted residuals |
 
 ## Question 03: Collisions and traffic stops by hour
 
