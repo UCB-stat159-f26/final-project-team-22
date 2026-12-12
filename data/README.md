@@ -25,41 +25,54 @@ different questions.
 
 ## Columns we use
 
-**Stop Data**
+Types below describe how the analyses interpret the CSV fields. Empty CSV
+fields are read as missing. Labels such as Unknown are recorded categories,
+and each analysis applies its documented exclusions. Identifiers are labels
+and are not used as numerical measurements.
 
-| Column | Meaning |
-|---|---|
-| `StopDate`, `StopTime` (2024 file) / `DateTimeOfStop` (2020 file) | When the stop happened (local time) |
-| `LEA_RecordID` (2020) / `LEA_Record_ID` (2024) | Stop ID used to combine person rows within a file |
-| `DurationOfStop` (2020) / `StopDuration` (2024) | Recorded stop duration in minutes |
-| `RespToServiceCall` (2020) / `CallForService` (2024) | Call-for-service status. Uses Yes/No or Y/N, depending on the file. |
-| `TrafficViolationType` | Filled in only for traffic-violation stops: Moving, Equipment, or Non-moving violation |
-| `ResultOfStop` | What happened (warning, citation, arrest, ...); several results are separated by `\|` |
-| `TypeOfStopDesc` | Vehicle, pedestrian or bicycle stop |
-| `LocationDescription` (2020 file) | Text address, e.g. "2100 block of Allston Way" |
-| `Latitude`, `Longitude` | Stop location |
+### Stop Data
 
-**Calls for Service**
+| Column | Meaning | Analysis type | Encoding and missing values |
+|---|---|---|---|
+| StopDate, StopTime (2024) / DateTimeOfStop (2020) | Recorded stop date and time | Local datetime | StopDate and StopTime use MM/DD/YYYY and HH:MM. Exclude unparseable times from time-window comparisons. |
+| LEA_RecordID (2020) / LEA_Record_ID (2024) | Identifier for a stop within an export | String | Person records can share a Stop ID. Q01, Q03, and Q06 count unique stops within a file. |
+| DurationOfStop (2020) / StopDuration (2024) | Recorded duration in minutes | Integer | Q01 converts these fields to whole minutes and checks for invalid entries. |
+| RespToServiceCall (2020) / CallForService (2024) | Whether a stop responded to a call for service | Boolean after recoding | Yes/No in the older export and Y/N in the newer export. |
+| City | Recorded city of the stop | String | Labels can vary in case and whitespace. Q03 and Q06 use the recorded city to select Berkeley stops. |
+| TrafficViolationType | Recorded traffic-violation category | Categorical | Moving violation, Equipment violation, or Non-moving violation including registration. A blank supplies no traffic-violation category. |
+| ResultOfStop (2024) | Recorded outcome or outcomes for a person | Delimited text | Multiple outcomes use a vertical bar separator. Q05 groups them by severity as Arrest, Citation, Warning, or No action / other. |
+| TypeOfStop (2020) / TypeOfStopDesc (2024) | Recorded stop type | Categorical | Vehicle, Pedestrian, and Bicycle in the older export correspond to Vehicular Stop, Pedestrian Stop, and Bicycle Stop in the newer export. |
+| LocationDescription (2020) | Recorded block or street text | String | Q06 extracts and normalizes street names for the street comparison. |
+| Latitude, Longitude (2024) | Recorded stop coordinates in degrees | Numeric | 87 rows have blank coordinates in this snapshot. Q06 requires coordinates within the grid bounds. |
 
-| Column | Meaning |
-|---|---|
-| `CreateDatetime` | When the call was created (with UTC offset) |
-| `Call_Type` | Call code and name, e.g. "CFS 23103 - Reckless Vehicle" |
-| `Block_Address` | Block or intersection, e.g. "2600 DURANT AVE" or "SAN PABLO AVE & CEDAR ST" |
+### Calls for Service
 
-**Collisions**
+| Column | Meaning | Analysis type | Encoding and missing values |
+|---|---|---|---|
+| Incident_Number | Call incident identifier | String | Q04 checks the number of distinct IDs among retained calls. |
+| CreateDatetime | When the call was created | Datetime with UTC offset | Convert valid timestamps to Berkeley time. The snapshot contains 62 blanks. |
+| City | Recorded city of the call | String | Q04 and Q06 retain Berkeley calls. |
+| Call_Type | Call code and label | Categorical | For example, CFS 23103 - Reckless Vehicle. Q04 selects two labels and Q06 uses 12 traffic-related codes. |
+| Source | Recorded source of the call | Categorical | Q04 includes only 911 Call and Telephone. Blank or other sources do not qualify for Q04. |
+| Block_Address | Recorded block or intersection | String | Q06 extracts street names from this text. |
 
-| Column | Meaning |
-|---|---|
-| `Date`, `Time` | Local date and time of the collision. Questions 03 and 04 convert the UTC `DateTime` field and verify the result against `Hour`. |
-| `Accident Location` | Intersection, e.g. "Ashby Avenue & Shattuck Avenue" |
-| `x`, `y` | Location in Web Mercator metres (converted to lat/long with `src/locations.py`) |
-| `Injury Severity` | No injury, minor, serious, fatal, ... |
+### Collisions
 
-**Use of Force**
+| Column | Meaning | Analysis type | Encoding and missing values |
+|---|---|---|---|
+| Date, Time | Recorded local collision date and time | Local datetime | Q06 combines these fields for date filtering. Q03 and Q04 use them for source checks. |
+| DateTime | Recorded collision timestamp in UTC | Datetime | The CSV stores month/day/year and 12-hour time with AM/PM. Q03 and Q04 convert to Berkeley time. The field has 103 blanks. |
+| Hour | Recorded local clock hour | Nullable integer | Values 0–23. Q03 and Q04 use nonmissing values to check the converted hour. |
+| Accident Location | Recorded intersection or location | String | Q06 extracts street names from this text. |
+| x, y | Location in Web Mercator meters | Numeric | Q06 converts these coordinates to latitude and longitude for its grid. |
+| Injury Severity | Recorded level of injury | Categorical | Source labels include no injury, minor, serious, and fatal. |
 
-| Column | Meaning |
-|---|---|
-| `Subject_Incident Number` | Identifier for a subject within an incident. Question 02 keeps one row per identifier. |
-| `Sex`, `Race` | Recorded demographic fields used in the comparison |
-| `OccurredDate` | Recorded date of the incident, used to describe file coverage |
+### Use of Force
+
+| Column | Meaning | Analysis type | Encoding and missing values |
+|---|---|---|---|
+| Incident Number | Identifier for the incident | String | Multiple subjects can share an incident number. |
+| Subject_Incident Number | Identifier for a subject within an incident | String | Q02 excludes missing IDs and keeps the first row per subject–incident ID. |
+| Sex | Recorded sex of the subject | Categorical | The file contains Female, Male, Non-Binary, Unknown, and blank values. Q02 compares Female and Male records. |
+| Race | Recorded race of the subject | Categorical | Q02 excludes blank and Unknown entries and retains the documented racial categories. |
+| OccurredDate | Recorded incident date used to describe file coverage | Date | The data inventory uses observed valid dates in this snapshot. |
