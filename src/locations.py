@@ -48,9 +48,11 @@ def normalize_street(name):
     s = re.sub(r"^\s*\d+\s+(BLOCK\s+(OF\s+)?)?", "", s)  # leading house/block number
     s = re.sub(r"^\s*BLOCK\s+(OF\s+)?", "", s)
     words = s.split()
+    # Strip suffixes so abbreviated and full street names can match.
     while len(words) > 1 and words[-1] in _SUFFIXES:
         words = words[:-1]
     s = " ".join(words).strip()
+    # Map agency-specific spellings to the same street before counting.
     s = _ALIASES.get(s, s)
     return s or None
 
@@ -102,6 +104,7 @@ def count_by_street(locations):
     """
     counts = {}
     for loc in locations:
+        # Each distinct street at an intersection receives one event count.
         for s in extract_streets(loc):
             counts[s] = counts.get(s, 0) + 1
     return pd.Series(counts, dtype="int64").sort_values(ascending=False)

@@ -24,5 +24,6 @@ def summarize_duration_by_type(stops: pd.DataFrame) -> pd.DataFrame:
         .agg(n="size", median_minutes="median")
         .reset_index()
     )
+    # Use a separate denominator for each call-status group to compare their composition.
     group_counts = summary.groupby("Group", observed=True)["n"].transform("sum")
     return summary.assign(share_within_call_status=summary["n"] / group_counts)

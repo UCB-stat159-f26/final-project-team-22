@@ -113,6 +113,7 @@ def classify_outcome(result):
     if result is None or (isinstance(result, float) and np.isnan(result)):
         return "No action / other"
     text = str(result).lower()
+    # Check outcomes from most to least severe so each person row gets one label.
     if "custodial arrest" in text:
         return "Arrest"
     if "citation" in text or "cite and release" in text:
