@@ -1,8 +1,53 @@
-Jingyi — ChatGPT
+Jingyi Ge — ChatGPT (GPT-6.2 Astra)
 
-Example prompt (paraphrased)
-How do I publish the Quarto report to GitHub Pages and verify that the
-notebooks run on Binder?
+Usage Summary
+I used ChatGPT to help configure our Quarto website, set up GitHub Pages
+deployment, and check Binder compatibility. I also used it for assistance
+with Python code and unit tests for Questions 03 and 04 and to review our
+project documentation.
+
+Primary Prompts (paraphrased)
+- How can I organize multiple Jupyter notebooks into a Quarto website with a
+  navigation bar and dropdown menus?
+- How can I automatically deploy the website to GitHub Pages whenever changes
+  are pushed to the main branch?
+- How do I add a Binder badge to both the README and the Quarto website?
+- How can I verify that timestamps from different datasets are correctly
+  converted to Berkeley local time?
+
+Example Input (paraphrased)
+I have a main.ipynb file in the root directory and six analysis notebooks
+inside the notebooks folder. I want to keep the existing file structure and
+use main.ipynb as the homepage of our Quarto website. How can I do this
+without renaming the notebook?
+
+Example Output (paraphrased)
+Specify the output filename in the YAML header at the start of main.ipynb:
+
+    ---
+    title: "Traffic patterns and police stops in Berkeley"
+    output-file: index.html
+    ---
+
+Then configure the navigation bar in _quarto.yml:
+
+    website:
+      navbar:
+        left:
+          - href: main.ipynb
+            text: Report
+          - text: Analyses
+            menu:
+              - href: notebooks/01_stop_data_analysis.ipynb
+                text: "01 · Stop duration by call status"
+              - href: notebooks/02_sex_race_use_of_force.ipynb
+                text: "02 · Race and sex in use-of-force records"
+          - href: notebooks/about.ipynb
+            text: About
+
+Add the remaining notebooks to the dropdown using the same structure.
+Run quarto preview from the repository root to check the homepage and
+navigation before publishing.
 
 Outcome
 I asked ChatGPT how to set up the website and verify that the notebooks
@@ -11,9 +56,37 @@ project documentation.
 
 Wutian — Claude (Opus 5.5)
 
-Example prompt (paraphrased)
-Does our repository meet the project requirements, and do my functions
-need more documentation?
+Usage Summary
+I used Claude to check our repository against the project requirements,
+improve the documentation of my functions and unit tests for Questions 05
+and 06, and help draft my personal reflection, which I edited to reflect
+my own experience.
+
+Primary Prompts (paraphrased)
+- Does our repository meet the final project requirements?
+- Are my function docstrings sufficiently detailed?
+- How can I document the exceptions raised by my functions and clarify
+  the purpose of my unit tests?
+
+Example Input (illustrative)
+My chi_square_summary() function raises a ValueError when the input is not
+a two-dimensional contingency table with at least two rows and two columns.
+How should I document this in my NumPy-style docstring?
+
+Example Output (illustrative)
+Add a Raises section after the Returns section in the docstring.
+
+    Raises
+    ------
+    ValueError
+        If table is not 2-D or has fewer than 2 rows or 2 columns.
+
+Add a short docstring to the corresponding unit test to explain what it checks.
+
+    def test_chi_square_summary_rejects_1d():
+        """Check that a 1-D input raises ValueError."""
+        with pytest.raises(ValueError):
+            chi_square_summary([1, 2, 3])
 
 Outcome
 I used Claude to check the repository against the project instructions,
