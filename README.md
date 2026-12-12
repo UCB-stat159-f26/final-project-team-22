@@ -1,6 +1,12 @@
 # Berkeley Police Traffic and Enforcement Analysis
 
+**STAT 159/259 · Fall 2026 · UC Berkeley**
+
+**Team 22** · Jingyi, Charles, and Wutian · [About the Authors](notebooks/about.ipynb)
+
 [View the report](https://ucb-stat159-f26.github.io/final-project-team-22/) · [Main notebook](main.ipynb)
+
+**Binder**
 
 [![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
 
