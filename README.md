@@ -17,10 +17,10 @@ The analyses use shared files from the [Berkeley Police Transparency Hub](https:
 
 | Dataset | Research questions |
 |---|---|
-| Stop Data | Q01, Q03, Q05, Q06 |
-| Use of Force | Q02 |
-| Collision Data | Q03, Q04, Q06 |
-| Calls for Service | Q04, Q06 |
+| [Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data) | Q01, Q03, Q05, Q06 |
+| [Use of Force](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/use-of-force) | Q02 |
+| [Collision Data](https://www.arcgis.com/home/item.html?id=fcb1720b81844fed9d2212ffe2f35c74) | Q03, Q04, Q06 |
+| [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats) | Q04, Q06 |
 
 ## Research questions
 
