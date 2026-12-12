@@ -78,6 +78,8 @@ final-project-team-22/
     └── README.md             Index of every figure and table
 ```
 
+Questions 03 and 04 share the [traffic timing module](src/traffic_timing.py) and its [unit tests](tests/test_traffic_timing.py).
+
 `figures/` holds the plots and `results/` holds the numbers behind them, such as summary tables and test statistics. Both are created by running the notebooks, and the main report reads from them without recomputing anything. The [results index](results/README.md) lists every file and what it contains.
 
 ## License
