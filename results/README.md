@@ -37,6 +37,7 @@ To refresh an output, rerun its notebook.
 | [`q03/data_check.csv`](q03/data_check.csv) | Timestamp coverage and valid record counts |
 | [`q03/hourly_shares.csv`](q03/hourly_shares.csv) | Hourly counts and shares on weekdays and weekends |
 | [`q03/peak_hours.csv`](q03/peak_hours.csv) | Sample sizes and peak hours by day type |
+| [`q03/three_hour_peaks.csv`](q03/three_hour_peaks.csv) | Top two hourly counts and highest-share three-hour windows |
 | [`../figures/q03/collisions_and_stops.png`](../figures/q03/collisions_and_stops.png) | Hourly collision and stop profiles by day type |
 | [`../figures/q03/hourly_gap_heatmap.png`](../figures/q03/hourly_gap_heatmap.png) | Hourly stop-minus-collision shares by day group |
 
@@ -50,7 +51,10 @@ To refresh an output, rerun its notebook.
 | [`q04/call_category_audit.csv`](q04/call_category_audit.csv) | Call counts by category and source |
 | [`q04/hourly_shares.csv`](q04/hourly_shares.csv) | Hourly counts and shares for calls and collisions |
 | [`q04/peak_hours.csv`](q04/peak_hours.csv) | Sample sizes and peak hours |
+| [`q04/hourly_shares_by_day_group.csv`](q04/hourly_shares_by_day_group.csv) | Separate hourly counts and shares by day group |
+| [`q04/peak_hours_by_day_group.csv`](q04/peak_hours_by_day_group.csv) | Weekday and weekend sample sizes, peak hours, counts, and shares |
 | [`../figures/q04/collisions_and_calls.png`](../figures/q04/collisions_and_calls.png) | Hourly traffic phone call and collision profiles |
+| [`../figures/q04/collisions_and_calls_by_day_group.png`](../figures/q04/collisions_and_calls_by_day_group.png) | Weekday and weekend profiles on a shared scale |
 | [`../figures/q04/hourly_share_gap.png`](../figures/q04/hourly_share_gap.png) | Hourly phone-call-minus-collision shares |
 
 ## Question 05: Night and weekend traffic stops
