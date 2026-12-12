@@ -11,7 +11,7 @@ and police activity coincide, and how recorded encounters differ by
 circumstance. These patterns help identify what the public records can explain
 and where additional information, such as traffic volume, is needed.
 
-The analyses use shared files from the Berkeley Police Transparency Hub. See the [data inventory and codebook](data/README.md) for the source files and definitions. Analysis windows, filters, and counting units are documented in each notebook.
+The analyses use shared files from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/). See the [data inventory and codebook](data/README.md) for the source files and definitions. Analysis windows, filters, and counting units are documented in each notebook.
 
 ## Research questions
 
