@@ -4,7 +4,9 @@ Usage Summary
 I used ChatGPT to help configure our Quarto website, set up GitHub Pages
 deployment, and check Binder compatibility. I also used it for assistance
 with Python code and unit tests for Questions 03 and 04 and to review our
-project documentation.
+project documentation. I also used ChatGPT to help review and revise the
+Q01 stop-type comparison, the Q02 multiple-comparison analysis, and parts
+of the shared notebooks and main report.
 
 Primary Prompts (paraphrased)
 - How can I organize multiple Jupyter notebooks into a Quarto website with a
