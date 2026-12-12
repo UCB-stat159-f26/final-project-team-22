@@ -6,6 +6,11 @@
 
 This STAT 159/259 project uses public Berkeley Police Department records to study when and where traffic collisions, traffic-related calls for service, and traffic stops occur. It also examines how the recorded reasons and outcomes of traffic stops vary by time of day and day of week.
 
+Comparing these records helps show when and where reported traffic incidents
+and police activity coincide, and how recorded encounters differ by
+circumstance. These patterns help identify what the public records can explain
+and where additional information, such as traffic volume, is needed.
+
 The analyses use shared files from the Berkeley Police Transparency Hub. See the [data inventory and codebook](data/README.md) for the source files and definitions. Analysis windows, filters, and counting units are documented in each notebook.
 
 ## Research questions
