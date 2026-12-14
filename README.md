@@ -58,6 +58,13 @@ compare converted collision hours against the export's recorded hour. Run
 
 Binder opens the notebooks in JupyterLab using the repository's environment. Open an analysis notebook and select **Run All Cells**. The first launch may take several minutes.
 
+Clone the repository if you do not already have it locally:
+
+```bash
+git clone https://github.com/UCB-stat159-f26/final-project-team-22.git
+cd final-project-team-22
+```
+
 With Conda installed, run these commands from the repository root:
 
 ``` bash
@@ -78,15 +85,22 @@ quarto preview  # Open a local site and refresh it as files change
 make site       # Render a static build to _site/
 ```
 
-Run `make all` first if you need to regenerate the figures and tables. Quarto uses the saved outputs when it renders the website.
+Quarto renders the checked-in notebook outputs. Run `make refresh-notebooks`
+before rendering and committing if you change data or analysis code. It executes
+the notebooks in place and refreshes figures and tables. `make all` validates
+execution in temporary copies and regenerates output files on disk.
 
 ## Repository layout
 
 ```
 final-project-team-22/
+├── .github/                   GitHub Pages publishing workflow
+├── .gitignore                 Generated files excluded from version control
 ├── README.md                  Project overview and how to run the analysis
 ├── main.ipynb                 Main report (summarizes all six questions)
 ├── environment.yml            Conda environment with all dependencies
+├── pytest.ini                 Unit test discovery and import configuration
+├── instructions.md            Project requirements
 ├── Makefile                   make env, make all, make test, make notebooks, make site
 ├── _quarto.yml                Website configuration
 ├── LICENSE                    MIT for code, CC BY 4.0 for text and figures
@@ -103,6 +117,7 @@ final-project-team-22/
 │   └── about.ipynb            Contributions and reflections
 ├── src/                       Reusable Python functions imported by the notebooks
 │   ├── README.md               Module overview and usage
+│   ├── __init__.py             Package marker
 │   ├── stop_duration.py       Stop duration summaries by stop type (Q01)
 │   ├── use_of_force.py        Bonferroni-adjusted residual comparisons (Q02)
 │   ├── traffic_timing.py      Time conversion and filtering (Q03, Q04)
@@ -111,8 +126,9 @@ final-project-team-22/
 ├── tests/                     Unit tests for the functions in src/ (run with make test)
 │   └── README.md               Test coverage and commands
 ├── figures/q01/ … q06/        Generated plots (.png), one folder per question
-└── results/q01/ … q06/        Generated tables and test results (.csv, .txt), one folder per question
-    └── README.md              Index of every figure and table
+└── results/                   Generated result tables and test output
+    ├── README.md              Index of every figure and table
+    └── q01/ … q06/             One output directory per question
 ```
 
 Questions 03 and 04 share the [traffic timing module](src/traffic_timing.py) and its [unit tests](tests/test_traffic_timing.py).
