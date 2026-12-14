@@ -8,16 +8,6 @@ pagetitle: Project Information
 
 **Team 22** · Jingyi, Charles, and Wutian · [About the Authors](notebooks/about.ipynb)
 
-**Project website**
-
-[https://ucb-stat159-f26.github.io/final-project-team-22/](https://ucb-stat159-f26.github.io/final-project-team-22/)
-
-[Main report notebook](main.ipynb)
-
-**Binder**
-
-[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
-
 This STAT 159/259 project uses public Berkeley Police Department records to study when and where traffic collisions, traffic-related calls for service, and traffic stops occur. It also compares stop durations, examines recorded demographics in use-of-force records, and studies how stop reasons and outcomes vary across the week.
 
 Comparing these records helps show when and where reported traffic incidents
@@ -26,6 +16,20 @@ circumstance. These patterns help identify what the public records can explain
 and where additional information, such as traffic volume, is needed.
 
 The analyses use shared files from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/). See the [data inventory and codebook](data/README.md) for the source files and definitions. Analysis windows, filters, and counting units are documented in each notebook.
+
+## Where to Start
+
+- **Read the findings.** Open the [main report notebook](main.ipynb) for the six research questions, results, and discussion.
+- **Explore the data and outputs.** Use the [data inventory](data/README.md) and [results index](results/README.md) to find the source files, figures, and tables.
+- **Run the analysis.** Use the Binder badge below or follow [Setup and installation](#setup-and-installation) to run it locally.
+
+**Project website**
+
+[https://ucb-stat159-f26.github.io/final-project-team-22/](https://ucb-stat159-f26.github.io/final-project-team-22/)
+
+**Binder**
+
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-22/main?urlpath=lab%2Ftree%2Fnotebooks)
 
 ## Data sources
 
