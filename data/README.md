@@ -1,3 +1,7 @@
+---
+pagetitle: Data Inventory
+---
+
 # Data
 
 The shared CSV snapshots come from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/).

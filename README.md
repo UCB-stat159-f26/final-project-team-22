@@ -1,3 +1,7 @@
+---
+pagetitle: Project Information
+---
+
 # Berkeley Police Traffic and Enforcement Analysis
 
 **STAT 159/259 · Fall 2026 · UC Berkeley**
@@ -112,7 +116,7 @@ final-project-team-22/
 ├── environment.yml            Conda environment with all dependencies
 ├── pytest.ini                 Unit test discovery and import configuration
 ├── instructions.md            Project requirements
-├── Makefile                   make env, make all, make test, make notebooks, make site
+├── Makefile                   make env, make all, make test, make notebooks, make refresh-notebooks, make site
 ├── _quarto.yml                Website configuration
 ├── LICENSE                    MIT for code, CC BY 4.0 for text and figures
 ├── ai-documentation.txt       How each team member used AI tools

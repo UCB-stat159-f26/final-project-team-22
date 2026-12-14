@@ -1,3 +1,7 @@
+---
+pagetitle: Results and Figures
+---
+
 # Results and figures
 
 The notebooks linked below generate the tables in `results/q01/` through
