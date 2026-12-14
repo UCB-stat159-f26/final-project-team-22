@@ -16,6 +16,8 @@ _SUFFIXES = {
 }
 
 _ALIASES = {
+    "W FRONTAGE": "WEST FRONTAGE",
+    "EASTSHORE HWY": "EASTSHORE HIGHWAY",
     "MLK JR": "MARTIN LUTHER KING JR",
     "MLK": "MARTIN LUTHER KING JR",
     "MARTIN LUTHER KING": "MARTIN LUTHER KING JR",
@@ -49,7 +51,7 @@ def normalize_street(name):
     s = re.sub(r"^\s*BLOCK\s+(OF\s+)?", "", s)
     words = s.split()
     # Strip suffixes so abbreviated and full street names can match.
-    while len(words) > 1 and words[-1] in _SUFFIXES:
+    while len(words) > 1 and words != ["THE", "CIRCLE"] and words[-1] in _SUFFIXES:
         words = words[:-1]
     s = " ".join(words).strip()
     # Map agency-specific spellings to the same street before counting.

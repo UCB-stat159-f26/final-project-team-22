@@ -1,4 +1,4 @@
 pair,spearman_rho,p_value,n_streets
-collisions vs traffic_calls,0.858,3.859447767957567e-55,186
-collisions vs traffic_stops,0.731,2.425450861264149e-32,186
-traffic_calls vs traffic_stops,0.734,9.43254732059513e-33,186
+collisions vs traffic_calls,0.89,5.4733266794693656e-64,184
+collisions vs traffic_stops,0.759,8.686832238048287e-36,184
+traffic_calls vs traffic_stops,0.732,3.933678544101346e-32,184

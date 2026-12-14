@@ -61,3 +61,13 @@ def test_webmercator_origin():
     lat, lon = webmercator_to_latlon([0.0], [0.0])
     assert lat[0] == pytest.approx(0.0)
     assert lon[0] == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize(("raw", "expected"), [
+    ("The Circle", "THE CIRCLE"),
+    ("W Frontage Rd", "WEST FRONTAGE"),
+    ("Eastshore Hwy", "EASTSHORE HIGHWAY"),
+])
+def test_berkeley_street_aliases_and_proper_name(raw, expected):
+    """Preserve The Circle and combine spelling variants of the same street."""
+    assert normalize_street(raw) == expected
