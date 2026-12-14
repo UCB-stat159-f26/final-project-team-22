@@ -66,10 +66,10 @@ To refresh an output, rerun its notebook.
 
 | File | What it contains |
 |---|---|
-| [`q05/stops_by_period.csv`](q05/stops_by_period.csv) | Number and share of traffic stops in each of the 4 time periods |
+| [`q05/stops_by_period.csv`](q05/stops_by_period.csv) | Number and share of person-level traffic-stop records by period |
 | [`q05/outcome_counts.csv`](q05/outcome_counts.csv), [`q05/outcome_percent.csv`](q05/outcome_percent.csv) | Outcome (arrest / citation / warning / other) by time period |
 | [`q05/reason_counts.csv`](q05/reason_counts.csv), [`q05/reason_percent.csv`](q05/reason_percent.csv) | Stop reason (moving / equipment / non-moving) by time period |
-| [`q05/logit_odds_ratios.csv`](q05/logit_odds_ratios.csv) | Logistic regression: odds of citation or arrest by period, controlling for reason and stop type |
+| [`q05/logit_odds_ratios.csv`](q05/logit_odds_ratios.csv) | Adjusted odds of citation or arrest by period, with intervals clustered by Stop ID |
 | [`q05/outcome_percent_by_hour.csv`](q05/outcome_percent_by_hour.csv) | Outcome shares for each hour of the day |
 | [`q05/sensitivity_night_window.csv`](q05/sensitivity_night_window.csv) | Results with different definitions of "late night" |
 | [`q05/sensitivity_by_year.csv`](q05/sensitivity_by_year.csv) | Results for each year separately |
