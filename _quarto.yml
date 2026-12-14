@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - main.ipynb
+    - README.md
     - notebooks/*.ipynb
     - data/README.md
     - results/README.md
@@ -34,6 +35,8 @@ website:
         text: Data
       - href: results/README.md
         text: Results
+      - href: README.md
+        text: Project Info
       - href: notebooks/about.ipynb
         text: About
     right:

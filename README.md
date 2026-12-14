@@ -44,12 +44,12 @@ The [results index](results/README.md) links to the figures and summary tables f
 ## Analysis workflow and validation
 
 1. The analysis notebooks read the CSV snapshots from [data/](data/README.md)
-   and use the reusable functions in [src/](src/README.md).
+   and use the reusable functions in [src/](https://github.com/UCB-stat159-f26/final-project-team-22/blob/main/src/README.md).
 2. The notebooks generate figures and numerical results. The
    [main report](main.ipynb) summarizes the findings using those saved outputs.
 3. Quarto renders the site. GitHub Actions builds and publishes it to GitHub Pages.
 
-The [unit tests](tests/README.md) check timestamp conversion, filtering,
+The [unit tests](https://github.com/UCB-stat159-f26/final-project-team-22/blob/main/tests/README.md) check timestamp conversion, filtering,
 deduplication, and statistical summaries using small examples. Q03 and Q04 also
 compare converted collision hours against the export's recorded hour. Run
 `make all` to test the functions and execute the full analysis.
@@ -131,7 +131,7 @@ final-project-team-22/
     └── q01/ … q06/             One output directory per question
 ```
 
-Questions 03 and 04 share the [traffic timing module](src/traffic_timing.py) and its [unit tests](tests/test_traffic_timing.py).
+Questions 03 and 04 share the [traffic timing module](https://github.com/UCB-stat159-f26/final-project-team-22/blob/main/src/traffic_timing.py) and its [unit tests](https://github.com/UCB-stat159-f26/final-project-team-22/blob/main/tests/test_traffic_timing.py).
 
 `figures/` holds the plots and `results/` holds the numbers behind them, such as summary tables and test statistics. The analysis notebooks generate both sets of outputs. The main report embeds the saved figures and links to the corresponding result files. The [results index](results/README.md) lists every file and what it contains.
 
@@ -142,6 +142,6 @@ contributions and reflections on the analysis, collaboration, and reproducibilit
 
 ## License
 
-The project contributors' original analysis code, including notebook code, is available under the [MIT License](LICENSE). Original report text and figures are available under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Credit STAT 159 Team 22 when reusing the report or figures.
+The project contributors' original analysis code, including notebook code, is available under the [MIT License](https://github.com/UCB-stat159-f26/final-project-team-22/blob/main/LICENSE). Original report text and figures are available under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Credit STAT 159 Team 22 when reusing the report or figures.
 
 The raw CSV exports come from the Berkeley Police Transparency Hub. They and other third-party materials are outside the scope of the project licenses. See the [data inventory](data/README.md) for source information and consult the original publisher for applicable terms.
