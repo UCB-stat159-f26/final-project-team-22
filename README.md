@@ -4,7 +4,11 @@
 
 **Team 22** · Jingyi, Charles, and Wutian · [About the Authors](notebooks/about.ipynb)
 
-[View the report](https://ucb-stat159-f26.github.io/final-project-team-22/) · [Main notebook](main.ipynb)
+**Project website**
+
+[https://ucb-stat159-f26.github.io/final-project-team-22/](https://ucb-stat159-f26.github.io/final-project-team-22/)
+
+[Main report notebook](main.ipynb)
 
 **Binder**
 
@@ -54,27 +58,34 @@ deduplication, and statistical summaries using small examples. Q03 and Q04 also
 compare converted collision hours against the export's recorded hour. Run
 `make all` to test the functions and execute the full analysis.
 
-## Run the current analyses
+## Setup and installation
 
-Binder opens the notebooks in JupyterLab using the repository's environment. Open an analysis notebook and select **Run All Cells**. The first launch may take several minutes.
-
-Clone the repository if you do not already have it locally:
+For local setup, install [Conda via Miniforge](https://github.com/conda-forge/miniforge#install)
+and make sure Git and Make are available in your terminal. Clone the repository
+and create the project environment.
 
 ```bash
 git clone https://github.com/UCB-stat159-f26/final-project-team-22.git
 cd final-project-team-22
-```
-
-With Conda installed, run these commands from the repository root:
-
-``` bash
 make env
-make all
 ```
 
-`make env` creates or updates the `team22-berkeley` environment. `make all` runs the tests and executes the notebooks in filename order. Use `make test` or `make notebooks` to run either step separately.
+`make env` creates or updates the `team22-berkeley` Conda environment
+using `environment.yml`.
 
-For interactive use, launch `conda run -n team22-berkeley jupyter lab` and select **Run All Cells** in the notebook you want to run. Each notebook reads the shared CSVs in `data/` and saves outputs under `figures/` and `results/`. Batch execution uses a temporary directory for the executed notebook copies.
+## Run the analyses
+
+From the repository root, run `make all` to run the tests and execute the
+notebooks in filename order. Use `make test` or `make notebooks`
+to run either step separately.
+
+For interactive use, launch `conda run -n team22-berkeley jupyter lab`
+and select **Run All Cells** in the notebook you want to run. The notebooks read
+the shared CSVs in `data/` and save outputs under `figures/`
+and `results/`. Batch execution uses a temporary directory for the executed notebook copies.
+
+You can also click **Launch Binder** above to open JupyterLab in your browser.
+The first launch may take several minutes.
 
 ## Preview the website
 
