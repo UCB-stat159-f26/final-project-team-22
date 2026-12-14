@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.use_of_force import bonferroni_residual_comparisons
+from src.use_of_force import bonferroni_residual_comparisons, unique_subject_incidents
 
 
 def test_bonferroni_residuals_use_two_sided_p_values():
@@ -23,3 +23,12 @@ def test_bonferroni_decisions_use_adjusted_p_values():
     assert result.loc["A", "Two-sided p-value"] < 0.05
     assert not result.loc["A", "Significant at 0.05"]
     assert result.loc["B", "Significant at 0.05"]
+
+
+def test_subject_ids_can_repeat_in_different_incidents():
+    """Retain distinct incidents and exclude rows without a complete pair."""
+    records = pd.DataFrame({
+        "Incident_Number": ["A", "A", "B", None, "C"],
+        "Subject_Incident_Number": ["831", "831", "831", "831", None],
+    })
+    assert unique_subject_incidents(records).index.tolist() == [0, 2]

@@ -28,3 +28,20 @@ def bonferroni_residual_comparisons(female_residual: pd.Series) -> pd.DataFrame:
         "Bonferroni p-value": p_adjusted,
         "Significant at 0.05": p_adjusted < 0.05,
     }).sort_values("Bonferroni p-value")
+
+
+def unique_subject_incidents(records: pd.DataFrame) -> pd.DataFrame:
+    """Keep the first complete identifier pair for each subject within an incident.
+
+    Parameters
+    ----------
+    records : pandas.DataFrame
+        Source rows with Incident_Number and Subject_Incident_Number columns.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per complete pair, preserving the original order.
+    """
+    keys = ["Incident_Number", "Subject_Incident_Number"]
+    return records.dropna(subset=keys).drop_duplicates(subset=keys)

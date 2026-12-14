@@ -72,7 +72,7 @@ and are not used as numerical measurements.
 | Column | Meaning | Analysis type | Encoding and missing values |
 |---|---|---|---|
 | `Incident Number` | Identifier for the incident | String | Multiple subjects can share an incident number. |
-| `Subject_Incident Number` | Identifier for a subject within an incident | String | Q02 excludes missing IDs and keeps the first row per subject–incident ID. |
+| `Subject_Incident Number` | Identifier for a subject within an incident | String | Q02 excludes missing IDs and deduplicates on this field together with the incident number because subject identifiers can recur across incidents. |
 | `Sex` | Recorded sex of the subject | Categorical | The file contains Female, Male, Non-Binary, Unknown, and blank values. Q02 compares Female and Male records. |
 | `Race` | Recorded race of the subject | Categorical | Q02 excludes blank and Unknown entries and retains the documented racial categories. |
 | `OccurredDate` | Recorded incident date used to describe file coverage | Date | The data inventory uses observed valid dates in this snapshot. |
